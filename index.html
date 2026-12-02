@@ -185,7 +185,6 @@
         lastY: 0
     };
 
-    // 鼠标与触摸拖拽交互
     canvas.addEventListener('mousedown', function(e) {
         STATE.isDragging = true;
         STATE.lastX = e.clientX;
@@ -200,7 +199,6 @@
         STATE.lastY = e.clientY;
     });
 
-    // 预生成电影光晕精灵贴图（极致流畅）
     function createGlowSprite(r, g, b) {
         var c = document.createElement('canvas');
         c.width = 64;
@@ -217,14 +215,13 @@
     }
 
     var sprites = new Array(
-        createGlowSprite(255, 93, 143),   // 樱花粉
-        createGlowSprite(255, 143, 163),  // 蔷薇粉
-        createGlowSprite(255, 204, 213),  // 浅樱白
-        createGlowSprite(255, 209, 102),  // 香槟金
-        createGlowSprite(247, 37, 133)    // 魅影洋红
+        createGlowSprite(255, 93, 143),
+        createGlowSprite(255, 143, 163),
+        createGlowSprite(255, 204, 213),
+        createGlowSprite(255, 209, 102),
+        createGlowSprite(247, 37, 133)
     );
 
-    // 生成 2200 个 3D 圣诞树粒子
     var particles = new Array();
     var COUNT = 2200;
     var TREE_H = 380;
@@ -242,7 +239,6 @@
         var ty = y;
         var tz = Math.sin(angle) * r;
 
-        // 星云散开坐标
         var u = Math.random();
         var v = Math.random();
         var phi = Math.acos(2 * v - 1);
@@ -261,7 +257,6 @@
         });
     }
 
-    // 生成背景飘落粉色光尘
     var snows = new Array();
     for (var s = 0; s < 160; s++) {
         snows.push({
@@ -273,7 +268,6 @@
         });
     }
 
-    // 生成 18 张拍立得照片云
     var photos = new Array();
     var PHOTO_COUNT = 18;
     var emojis = new Array('🌸', '💖', '✨', '🎀', '🥂', '🎄');
@@ -311,3 +305,10 @@
 
         pCtx.fillStyle = '#831843';
         pCtx.font = 'bold 13px sans-serif';
+        pCtx.textAlign = 'center';
+        pCtx.fillText('PINK MEMORY #' + (idx + 1), 90, 205);
+        return c;
+    }
+
+    for (var p = 0; p < PHOTO_COUNT; p++) {
+        var pr = (p + 0.5) / PHOTO_COUNT;
