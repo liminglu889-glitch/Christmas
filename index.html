@@ -1,834 +1,1075 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>粉紫星云圣诞树</title>
+<title>Dreamy Particle Christmas</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{
   width:100%;height:100%;overflow:hidden;
-  background:#03020b;
-  font-family:"Segoe UI",sans-serif;
+  background:#03020a;font-family:Arial,sans-serif
 }
 canvas{display:block}
+#hint{
+  position:fixed;top:26px;left:50%;transform:translateX(-50%);
+  color:rgba(235,215,255,.65);font-size:11px;
+  letter-spacing:4px;z-index:5;pointer-events:none;
+  white-space:nowrap
+}
 #ui{
-  position:fixed;left:0;right:0;bottom:32px;
-  display:flex;justify-content:center;gap:14px;
-  z-index:10;pointer-events:none;
+  position:fixed;left:50%;bottom:32px;transform:translateX(-50%);
+  display:flex;gap:12px;z-index:10
 }
-button{
-  pointer-events:auto;
-  color:#f8eaff;
-  border:1px solid rgba(225,175,255,.45);
-  background:rgba(20,10,38,.65);
-  padding:11px 24px;border-radius:30px;
-  letter-spacing:2px;font-size:13px;
-  backdrop-filter:blur(12px);
-  cursor:pointer;
-  box-shadow:0 0 20px rgba(190,120,255,.12);
-  transition:.3s;
+#ui button{
+  padding:11px 26px;border-radius:30px;
+  border:1px solid rgba(225,185,255,.5);
+  background:rgba(25,12,43,.65);backdrop-filter:blur(12px);
+  color:#f4dfff;letter-spacing:2px;font-size:12px;
+  cursor:pointer;transition:.3s
 }
-button:hover{
-  background:rgba(120,60,170,.35);
-  box-shadow:0 0 25px rgba(220,160,255,.35);
+#ui button:hover,#ui button.active{
+  background:rgba(190,125,255,.25);
+  box-shadow:0 0 25px rgba(205,140,255,.4);
+  border-color:#e8c5ff
 }
 #loading{
-  position:fixed;inset:0;z-index:20;
-  display:flex;align-items:center;justify-content:center;
-  color:#e8caff;font-size:12px;letter-spacing:6px;
-  background:#03020b;transition:opacity 1.5s;
-  pointer-events:none;
+  position:fixed;inset:0;display:flex;align-items:center;
+  justify-content:center;color:#d9baff;font-size:12px;
+  letter-spacing:5px;z-index:20;background:#03020a;
+  transition:opacity 1.5s
 }
 </style>
+</head>
+
+<body>
+<div id="loading">AWAKENING THE COSMOS</div>
+<div id="hint">A LITTLE UNIVERSE OF CHRISTMAS</div>
+
+<div id="ui">
+  <button id="treeBtn" class="active">TREE</button>
+  <button id="nebulaBtn">NEBULA</button>
+</div>
 
 <script type="importmap">
 {
   "imports":{
-    "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    "three":"https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.179.1/examples/jsm/"
   }
 }
 </script>
-</head>
-
-<body>
-<div id="loading">星光正在汇聚</div>
-
-<div id="ui">
-  <button id="treeBtn">TREE MODE</button>
-  <button id="nebulaBtn">NEBULA MODE</button>
-</div>
 
 <script type="module">
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 
-/* =========================
-   场景
-========================= */
+/* =====================================================
+   SCENE
+===================================================== */
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x03020a);
+scene.fog=new THREE.FogExp2(0x03020a,.009);
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x03020b);
-scene.fog = new THREE.FogExp2(0x03020b,0.018);
-
-const camera = new THREE.PerspectiveCamera(
-  48,window.innerWidth/window.innerHeight,0.1,150
+const camera=new THREE.PerspectiveCamera(
+  43,innerWidth/innerHeight,.1,150
 );
 camera.position.set(9.5,8.1,12.5);
 camera.lookAt(0,3.8,0);
 
-const renderer = new THREE.WebGLRenderer({
+const renderer=new THREE.WebGLRenderer({
   antialias:true,
-  alpha:false,
   powerPreference:"high-performance"
 });
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.25;
+renderer.toneMappingExposure=1.35;
 document.body.appendChild(renderer.domElement);
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
 controls.dampingFactor=.045;
-controls.target.set(0,3.8,0);
+controls.enablePan=false;
 controls.minDistance=7;
-controls.maxDistance=25;
+controls.maxDistance=24;
 controls.maxPolarAngle=Math.PI*.82;
+controls.target.set(0,3.8,0);
 
-scene.add(new THREE.AmbientLight(0x9c80c8,.45));
-
-const pinkLight=new THREE.PointLight(0xe5a2ff,2.2,22);
-pinkLight.position.set(-4,6,3);
-scene.add(pinkLight);
-
-const blueLight=new THREE.PointLight(0x80caff,1.6,20);
-blueLight.position.set(4,4,-4);
-scene.add(blueLight);
-
-const clock=new THREE.Clock();
-
-/* =========================
-   颜色
-========================= */
-
-const palette=[
-  new THREE.Color("#f4c9ff"),
-  new THREE.Color("#d59aff"),
-  new THREE.Color("#b9a0ff"),
-  new THREE.Color("#f5b4e6"),
-  new THREE.Color("#a9dfff"),
-  new THREE.Color("#f5e7ff"),
-  new THREE.Color("#e8c5ff"),
-  new THREE.Color("#c7b6ff")
-];
-
-function randomColor(){
-  return palette[Math.floor(Math.random()*palette.length)];
-}
-
-/* =========================
-   粒子圣诞树
-========================= */
+const treeGroup=new THREE.Group();
+scene.add(treeGroup);
 
 const TREE_HEIGHT=8;
 const TREE_RADIUS=2.55;
 const COUNT=32000;
+const SNOW_COUNT=1400;
 
-const treePositions=new Float32Array(COUNT*3);
-const nebulaPositions=new Float32Array(COUNT*3);
-const colors=new Float32Array(COUNT*3);
-const sizes=new Float32Array(COUNT);
+const rand=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+function smoothstep(a,b,x){
+  x=clamp((x-a)/(b-a),0,1);
+  return x*x*x*(x*(x*6-15)+10);
+}
+
+/* =====================================================
+   COLORS
+===================================================== */
+const treePalette=[
+  "#f4c9ff","#d59aff","#b9a0ff","#f5b4e6",
+  "#a9dfff","#f5e7ff","#e8c5ff","#c7b6ff"
+];
+
+function chooseColor(){
+  return new THREE.Color(
+    treePalette[Math.floor(Math.random()*treePalette.length)]
+  );
+}
+
+const fireworkPalette=[
+  "#a8eaff",
+  "#d8f7ff",
+  "#b8dfff",
+  "#c8b6ff",
+  "#e8c5ff",
+  "#f5b8e8",
+  "#ffe6bd"
+];
+
+function randomFireworkColor(){
+  return new THREE.Color(
+    fireworkPalette[Math.floor(Math.random()*fireworkPalette.length)]
+  );
+}
+
+/* =====================================================
+   TREE PARTICLE SHADERS
+===================================================== */
+const vertexShader=`
+uniform float uTime;
+uniform float uMode;
+uniform float uReveal;
+uniform float uPixelRatio;
+
+attribute vec3 aNebula;
+attribute vec3 aStart;
+attribute vec3 aColor;
+attribute float aSize;
+attribute float aPhase;
+attribute float aRevealOrder;
+
+varying vec3 vColor;
+varying float vAlpha;
+
+void main(){
+
+  // Bottom-to-top reveal
+  float localReveal=smoothstep(
+    aRevealOrder-.09,
+    aRevealOrder+.09,
+    uReveal
+  );
+
+  vec3 introPos=mix(aStart,position,localReveal);
+  vec3 p=mix(introPos,aNebula,uMode);
+
+  float t=uTime;
+  float breathe=sin(t*.8+aPhase)*.035;
+  float drift=sin(t*.55+aPhase*2.)*.018;
+
+  p.x+=breathe+drift;
+  p.y+=cos(t*.7+aPhase)*.025;
+  p.z+=sin(t*.6+aPhase*1.7)*.025;
+
+  vColor=aColor;
+  vAlpha=.7+.3*sin(t*2.2+aPhase*3.);
+
+  vec4 mv=modelViewMatrix*vec4(p,1.);
+  gl_PointSize=clamp(aSize*uPixelRatio*(32./-mv.z),1.,17.);
+  gl_Position=projectionMatrix*mv;
+}
+`;
+
+const fragmentShader=`
+varying vec3 vColor;
+varying float vAlpha;
+
+void main(){
+  vec2 uv=gl_PointCoord-.5;
+  float d=length(uv);
+  if(d>.5)discard;
+
+  float core=exp(-d*21.);
+  float halo=exp(-d*7.);
+  float alpha=(core*.9+halo*.42)*vAlpha;
+
+  gl_FragColor=vec4(vColor*(1.+halo*1.6),alpha);
+}
+`;
+
+/* =====================================================
+   TREE PARTICLES
+===================================================== */
+const pos=new Float32Array(COUNT*3);
+const nebula=new Float32Array(COUNT*3);
+const start=new Float32Array(COUNT*3);
+const color=new Float32Array(COUNT*3);
+const size=new Float32Array(COUNT);
+const phase=new Float32Array(COUNT);
 const revealOrder=new Float32Array(COUNT);
-const phases=new Float32Array(COUNT);
 
 for(let i=0;i<COUNT;i++){
-  const t=Math.random();
-  const y=.15+t*TREE_HEIGHT;
+  const j=i*3;
 
-  // 树的锥形轮廓，叠加枝叶层次
-  const normalized=y/TREE_HEIGHT;
-  const maxR=(1-normalized)*TREE_RADIUS;
-
-  const layerWave=Math.sin(normalized*42)*.10;
-  const radius=maxR*(.18+.82*Math.sqrt(Math.random()));
-  const r=Math.max(.03,radius+layerWave);
-
+  const t=Math.pow(Math.random(),.78);
+  const y=.2+t*TREE_HEIGHT;
+  const radius=TREE_RADIUS*(1-t);
   const angle=Math.random()*Math.PI*2;
+  const r=radius*(.58+Math.random()*.42);
 
-  // 轻微分层枝叶纹理，避免光秃秃的圆锥
-  const branchWave=Math.sin(angle*7+normalized*28)*.12;
-  const finalR=Math.max(.025,r+branchWave);
+  pos[j]=Math.cos(angle)*r;
+  pos[j+1]=y;
+  pos[j+2]=Math.sin(angle)*r;
 
-  const x=Math.cos(angle)*finalR;
-  const z=Math.sin(angle)*finalR;
+  // Starting cosmic particle cloud
+  const shellAngle=Math.random()*Math.PI*2;
+  const shellY=rand(-5,12);
+  const shellR=rand(7,15);
 
-  treePositions[i*3]=x;
-  treePositions[i*3+1]=y;
-  treePositions[i*3+2]=z;
+  start[j]=Math.cos(shellAngle)*shellR;
+  start[j+1]=shellY;
+  start[j+2]=Math.sin(shellAngle)*shellR;
 
-  // 星云模式的空间分布
-  const na=Math.random()*Math.PI*2;
-  const nv=Math.acos(2*Math.random()-1);
-  const nr=2.1+Math.random()*3.8;
+  // Nebula destination
+  const arm=Math.floor(Math.random()*5);
+  const na=angle*1.7+arm*Math.PI*2/5+rand(-.8,.8);
+  const nr=rand(.7,7.2);
 
-  nebulaPositions[i*3]=Math.sin(nv)*Math.cos(na)*nr;
-  nebulaPositions[i*3+1]=3.8+Math.cos(nv)*nr;
-  nebulaPositions[i*3+2]=Math.sin(nv)*Math.sin(na)*nr;
+  nebula[j]=Math.cos(na)*nr;
+  nebula[j+1]=rand(-2.6,6.3);
+  nebula[j+2]=Math.sin(na)*nr;
 
-  const c=randomColor();
-  colors[i*3]=c.r;
-  colors[i*3+1]=c.g;
-  colors[i*3+2]=c.b;
+  const c=chooseColor();
+  color[j]=c.r;
+  color[j+1]=c.g;
+  color[j+2]=c.b;
 
-  sizes[i]=1.2+Math.random()*2.5;
+  size[i]=rand(1.5,4.3);
+  phase[i]=Math.random()*Math.PI*2;
 
-  // 由下到上依次出现
-  revealOrder[i]=normalized;
-
-  phases[i]=Math.random()*Math.PI*2;
+  revealOrder[i]=clamp((y/TREE_HEIGHT)*.9+.05,.05,.98);
 }
 
-const treeGeometry=new THREE.BufferGeometry();
-treeGeometry.setAttribute("position",new THREE.BufferAttribute(treePositions,3));
-treeGeometry.setAttribute("aNebula",new THREE.BufferAttribute(nebulaPositions,3));
-treeGeometry.setAttribute("aColor",new THREE.BufferAttribute(colors,3));
-treeGeometry.setAttribute("aSize",new THREE.BufferAttribute(sizes,1));
-treeGeometry.setAttribute("aReveal",new THREE.BufferAttribute(revealOrder,1));
-treeGeometry.setAttribute("aPhase",new THREE.BufferAttribute(phases,1));
+const geometry=new THREE.BufferGeometry();
+geometry.setAttribute("position",new THREE.BufferAttribute(pos,3));
+geometry.setAttribute("aNebula",new THREE.BufferAttribute(nebula,3));
+geometry.setAttribute("aStart",new THREE.BufferAttribute(start,3));
+geometry.setAttribute("aColor",new THREE.BufferAttribute(color,3));
+geometry.setAttribute("aSize",new THREE.BufferAttribute(size,1));
+geometry.setAttribute("aPhase",new THREE.BufferAttribute(phase,1));
+geometry.setAttribute("aRevealOrder",new THREE.BufferAttribute(revealOrder,1));
 
-const treeUniforms={
-  uTime:{value:0},
-  uReveal:{value:0},
-  uMode:{value:0},
-  uPixelRatio:{value:renderer.getPixelRatio()}
-};
-
-const treeMaterial=new THREE.ShaderMaterial({
-  uniforms:treeUniforms,
+const particleMaterial=new THREE.ShaderMaterial({
+  uniforms:{
+    uTime:{value:0},
+    uMode:{value:0},
+    uReveal:{value:0},
+    uPixelRatio:{value:Math.min(devicePixelRatio,2)}
+  },
+  vertexShader,
+  fragmentShader,
   transparent:true,
   depthWrite:false,
-  blending:THREE.AdditiveBlending,
-  vertexShader:`
-    attribute vec3 aNebula;
-    attribute vec3 aColor;
-    attribute float aSize;
-    attribute float aReveal;
-    attribute float aPhase;
-
-    uniform float uTime;
-    uniform float uReveal;
-    uniform float uMode;
-    uniform float uPixelRatio;
-
-    varying vec3 vColor;
-    varying float vAlpha;
-
-    void main(){
-      vec3 treePos=position;
-
-      // 细微呼吸，保留树形，不让整体摇晃
-      treePos.x += sin(uTime*.65+aPhase)*.012;
-      treePos.z += cos(uTime*.55+aPhase)*.012;
-
-      // 星云形态
-      vec3 finalPos=mix(treePos,aNebula,uMode);
-
-      // 从底部向顶部逐层聚合
-      float layerProgress=smoothstep(
-        aReveal-.075,
-        aReveal+.075,
-        uReveal
-      );
-
-      // 粒子从外围逐渐进入各自位置
-      vec3 startPos=treePos*1.9;
-      startPos.x+=sin(aPhase)*1.2;
-      startPos.z+=cos(aPhase)*1.2;
-
-      vec3 formedPos=mix(startPos,finalPos,layerProgress);
-
-      // 模式切换时不再使用逐层 reveal
-      if(uMode>.5){
-        formedPos=mix(treePos,aNebula,uMode);
-      }
-
-      vec4 mvPosition=modelViewMatrix*vec4(formedPos,1.0);
-      gl_Position=projectionMatrix*mvPosition;
-
-      float pulse=.82+.18*sin(uTime*2.0+aPhase);
-      gl_PointSize=aSize*uPixelRatio*pulse*
-        (34.0/-mvPosition.z);
-
-      vColor=aColor;
-      vAlpha=mix(.12,1.0,layerProgress);
-    }
-  `,
-  fragmentShader:`
-    varying vec3 vColor;
-    varying float vAlpha;
-
-    void main(){
-      vec2 uv=gl_PointCoord-.5;
-      float d=length(uv);
-
-      if(d>.5) discard;
-
-      float core=exp(-d*d*45.0);
-      float glow=exp(-d*d*12.0);
-      float alpha=(core*.85+glow*.42)*vAlpha;
-
-      gl_FragColor=vec4(vColor,alpha);
-    }
-  `
+  blending:THREE.AdditiveBlending
 });
 
-const treePoints=new THREE.Points(treeGeometry,treeMaterial);
-scene.add(treePoints);
+treeGroup.add(new THREE.Points(geometry,particleMaterial));
 
-/* =========================
-   树顶星星
-========================= */
+/* =====================================================
+   GLOW TEXTURE
+===================================================== */
+const glowCanvas=document.createElement("canvas");
+glowCanvas.width=glowCanvas.height=256;
 
-function makeGlowTexture(){
-  const canvas=document.createElement("canvas");
-  canvas.width=128;canvas.height=128;
-  const ctx=canvas.getContext("2d");
+const ctx=glowCanvas.getContext("2d");
+const grad=ctx.createRadialGradient(128,128,2,128,128,128);
 
-  const g=ctx.createRadialGradient(64,64,0,64,64,64);
-  g.addColorStop(0,"rgba(255,255,255,1)");
-  g.addColorStop(.12,"rgba(255,230,255,.95)");
-  g.addColorStop(.35,"rgba(220,160,255,.4)");
-  g.addColorStop(1,"rgba(150,100,255,0)");
+grad.addColorStop(0,"rgba(255,255,255,1)");
+grad.addColorStop(.08,"rgba(235,250,255,1)");
+grad.addColorStop(.22,"rgba(190,225,255,.7)");
+grad.addColorStop(.45,"rgba(170,140,255,.28)");
+grad.addColorStop(.7,"rgba(140,110,255,.08)");
+grad.addColorStop(1,"rgba(120,70,255,0)");
 
-  ctx.fillStyle=g;
-  ctx.fillRect(0,0,128,128);
+ctx.fillStyle=grad;
+ctx.fillRect(0,0,256,256);
 
-  return new THREE.CanvasTexture(canvas);
+const glowTexture=new THREE.CanvasTexture(glowCanvas);
+
+/* =====================================================
+   CHRISTMAS STAR
+===================================================== */
+const starShape=new THREE.Shape();
+const outer=.42,inner=.18;
+
+for(let i=0;i<10;i++){
+  const r=i%2===0?outer:inner;
+  const a=i*Math.PI/5-Math.PI/2;
+  const x=Math.cos(a)*r;
+  const y=Math.sin(a)*r;
+
+  if(i===0)starShape.moveTo(x,y);
+  else starShape.lineTo(x,y);
 }
+starShape.closePath();
 
-const glowTexture=makeGlowTexture();
+const star=new THREE.Mesh(
+  new THREE.ShapeGeometry(starShape),
+  new THREE.MeshBasicMaterial({
+    color:0xffe7ff,
+    side:THREE.DoubleSide,
+    transparent:true,
+    opacity:0,
+    blending:THREE.AdditiveBlending
+  })
+);
+star.position.set(0,TREE_HEIGHT+.48,0);
+treeGroup.add(star);
 
-const topStar=new THREE.Sprite(
+const starGlow=new THREE.Sprite(
   new THREE.SpriteMaterial({
     map:glowTexture,
-    color:0xffe8ff,
+    color:0xe8c5ff,
     transparent:true,
+    opacity:0,
     blending:THREE.AdditiveBlending,
     depthWrite:false
   })
 );
-topStar.position.set(0,8.45,0);
-topStar.scale.set(1.25,1.25,1);
-scene.add(topStar);
+starGlow.position.copy(star.position);
+starGlow.scale.set(3.8,3.8,1);
+treeGroup.add(starGlow);
 
-/* =========================
-   底部光环
-========================= */
+// Star cross rays
+const rayMaterial=new THREE.MeshBasicMaterial({
+  color:0xe9f7ff,
+  transparent:true,
+  opacity:0,
+  blending:THREE.AdditiveBlending,
+  depthWrite:false
+});
 
-function createRing(radius,color,opacity){
-  const geometry=new THREE.BufferGeometry();
-  const points=[];
-  const count=240;
+const rayVertical=new THREE.Mesh(
+  new THREE.PlaneGeometry(.045,1.8),
+  rayMaterial
+);
+rayVertical.position.copy(star.position);
+treeGroup.add(rayVertical);
+
+const rayHorizontal=new THREE.Mesh(
+  new THREE.PlaneGeometry(.045,1.35),
+  rayMaterial.clone()
+);
+rayHorizontal.position.copy(star.position);
+rayHorizontal.rotation.z=Math.PI/2;
+treeGroup.add(rayHorizontal);
+
+const starLight=new THREE.PointLight(0xe5baff,0,8);
+starLight.position.copy(star.position);
+treeGroup.add(starLight);
+
+/* =====================================================
+   BASE RINGS
+===================================================== */
+function createRing(radius,count,colorHex,speed,y){
+  const arr=new Float32Array(count*3);
 
   for(let i=0;i<count;i++){
-    const a=i/count*Math.PI*2;
-    points.push(
-      Math.cos(a)*radius,
-      .08,
-      Math.sin(a)*radius
-    );
+    const a=Math.random()*Math.PI*2;
+    const r=radius*rand(.92,1.09);
+
+    arr[i*3]=Math.cos(a)*r;
+    arr[i*3+1]=rand(-.09,.09);
+    arr[i*3+2]=Math.sin(a)*r;
   }
 
-  geometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(points,3)
-  );
+  const g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.BufferAttribute(arr,3));
 
-  const material=new THREE.LineBasicMaterial({
-    color,transparent:true,opacity,
-    blending:THREE.AdditiveBlending
+  const m=new THREE.PointsMaterial({
+    color:colorHex,
+    size:.055,
+    transparent:true,
+    opacity:0,
+    blending:THREE.AdditiveBlending,
+    depthWrite:false
   });
 
-  const ring=new THREE.LineLoop(geometry,material);
-  scene.add(ring);
-  return ring;
+  const points=new THREE.Points(g,m);
+  points.position.y=y;
+  treeGroup.add(points);
+
+  return {points,speed};
 }
 
 const rings=[
-  createRing(3.8,0xc99aff,.32),
-  createRing(4.65,0x9dcfff,.22),
-  createRing(5.5,0xe5a5ff,.13)
+  createRing(4.8,1500,0xe8b3ff,.16,.14),
+  createRing(5.6,1800,0xa9caff,-.12,.08),
+  createRing(6.4,2100,0xffdca8,.085,.02)
 ];
 
-/* =========================
-   背景星点
-========================= */
-
-const BG_COUNT=2600;
-const bgPos=new Float32Array(BG_COUNT*3);
-const bgCol=new Float32Array(BG_COUNT*3);
-
-for(let i=0;i<BG_COUNT;i++){
-  bgPos[i*3]=(Math.random()-.5)*65;
-  bgPos[i*3+1]=Math.random()*35-4;
-  bgPos[i*3+2]=(Math.random()-.5)*65;
-
-  const c=Math.random()>.5?
-    new THREE.Color("#b9a0ff"):
-    new THREE.Color("#8ecfff");
-
-  bgCol[i*3]=c.r;
-  bgCol[i*3+1]=c.g;
-  bgCol[i*3+2]=c.b;
-}
-
-const bgGeometry=new THREE.BufferGeometry();
-bgGeometry.setAttribute("position",new THREE.BufferAttribute(bgPos,3));
-bgGeometry.setAttribute("color",new THREE.BufferAttribute(bgCol,3));
-
-const bgMaterial=new THREE.PointsMaterial({
-  size:.045,
-  vertexColors:true,
-  transparent:true,
-  opacity:.65,
-  depthWrite:false,
-  blending:THREE.AdditiveBlending
-});
-
-scene.add(new THREE.Points(bgGeometry,bgMaterial));
-
-/* =========================
-   飘雪
-========================= */
-
-const SNOW_COUNT=1200;
-const snowPositions=new Float32Array(SNOW_COUNT*3);
-const snowSpeeds=new Float32Array(SNOW_COUNT);
-
-for(let i=0;i<SNOW_COUNT;i++){
-  snowPositions[i*3]=(Math.random()-.5)*18;
-  snowPositions[i*3+1]=Math.random()*12;
-  snowPositions[i*3+2]=(Math.random()-.5)*18;
-  snowSpeeds[i]=.25+Math.random()*.7;
-}
-
-const snowGeometry=new THREE.BufferGeometry();
-snowGeometry.setAttribute(
-  "position",
-  new THREE.BufferAttribute(snowPositions,3)
-);
-
-const snowMaterial=new THREE.PointsMaterial({
-  color:0xe8dfff,
-  size:.035,
-  transparent:true,
-  opacity:.65,
-  depthWrite:false,
-  blending:THREE.AdditiveBlending
-});
-
-const snow=new THREE.Points(snowGeometry,snowMaterial);
-scene.add(snow);
-
-/* =========================
-   烟花粒子系统
-========================= */
-
-const activeBursts=[];
-
-function createBurst(position,color,count=220,power=2.5){
-  const pos=new Float32Array(count*3);
-  const velocity=new Float32Array(count*3);
-  const sizes=new Float32Array(count);
-  const colorsArray=new Float32Array(count*3);
-
-  const baseColor=new THREE.Color(color);
+/* =====================================================
+   ORBITING LIGHT STREAMS
+===================================================== */
+function createStream(colorHex,phaseOffset,verticalScale,turns){
+  const count=900;
+  const curvePositions=new Float32Array(count*3);
 
   for(let i=0;i<count;i++){
-    pos[i*3]=position.x;
-    pos[i*3+1]=position.y;
-    pos[i*3+2]=position.z;
+    const t=i/(count-1);
+    const angle=t*Math.PI*2*turns+phaseOffset;
+    const y=.5+t*7.5;
+    const r=2.85+Math.sin(t*13+phaseOffset)*.22;
 
-    // 球形均匀散射
-    const theta=Math.random()*Math.PI*2;
-    const u=Math.random()*2-1;
-    const phi=Math.acos(u);
-    const speed=power*(.35+Math.random()*.9);
-
-    velocity[i*3]=Math.sin(phi)*Math.cos(theta)*speed;
-    velocity[i*3+1]=Math.cos(phi)*speed;
-    velocity[i*3+2]=Math.sin(phi)*Math.sin(theta)*speed;
-
-    sizes[i]=.7+Math.random()*1.5;
-
-    const varied=baseColor.clone().lerp(
-      new THREE.Color("#ffffff"),
-      Math.random()*.45
-    );
-
-    colorsArray[i*3]=varied.r;
-    colorsArray[i*3+1]=varied.g;
-    colorsArray[i*3+2]=varied.b;
+    curvePositions[i*3]=Math.cos(angle)*r;
+    curvePositions[i*3+1]=y*verticalScale;
+    curvePositions[i*3+2]=Math.sin(angle)*r;
   }
 
-  const geometry=new THREE.BufferGeometry();
-  geometry.setAttribute("position",new THREE.BufferAttribute(pos,3));
-  geometry.setAttribute("color",new THREE.BufferAttribute(colorsArray,3));
-  geometry.setAttribute("aSize",new THREE.BufferAttribute(sizes,1));
+  const g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.BufferAttribute(curvePositions,3));
 
-  const material=new THREE.ShaderMaterial({
-    transparent:true,
-    depthWrite:false,
-    blending:THREE.AdditiveBlending,
-    uniforms:{uOpacity:{value:1}},
-    vertexShader:`
-      attribute float aSize;
-      varying vec3 vColor;
-      attribute vec3 color;
-
-      void main(){
-        vColor=color;
-        vec4 mv=modelViewMatrix*vec4(position,1.0);
-        gl_Position=projectionMatrix*mv;
-        gl_PointSize=aSize*30.0/-mv.z;
-      }
-    `,
-    fragmentShader:`
-      varying vec3 vColor;
-      uniform float uOpacity;
-
-      void main(){
-        float d=length(gl_PointCoord-.5);
-        if(d>.5) discard;
-        float a=exp(-d*d*22.0)*uOpacity;
-        gl_FragColor=vec4(vColor,a);
-      }
-    `
-  });
-
-  // Points shader读取 color 属性
-  geometry.setAttribute(
-    "color",
-    new THREE.BufferAttribute(colorsArray,3)
+  const stream=new THREE.Points(
+    g,
+    new THREE.PointsMaterial({
+      color:colorHex,
+      size:.045,
+      transparent:true,
+      opacity:0,
+      blending:THREE.AdditiveBlending,
+      depthWrite:false
+    })
   );
 
-  const points=new THREE.Points(geometry,material);
-  scene.add(points);
+  stream.rotation.y=phaseOffset;
+  treeGroup.add(stream);
 
-  activeBursts.push({
-    points,
-    velocity,
-    age:0,
-    life:2.2+Math.random()*.8,
-    count
+  const head=new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map:glowTexture,
+      color:colorHex,
+      transparent:true,
+      opacity:0,
+      blending:THREE.AdditiveBlending,
+      depthWrite:false
+    })
+  );
+  head.scale.set(.5,.5,1);
+  treeGroup.add(head);
+
+  return {stream,head,phaseOffset,colorHex};
+}
+
+const streams=[
+  createStream(0x8edbff,0,.95,1.45),
+  createStream(0xd8e7ff,2.2,1.02,1.25),
+  createStream(0xffd88c,4.1,.88,1.15)
+];
+
+/* =====================================================
+   FIREWORKS
+===================================================== */
+const fireworkGroup=new THREE.Group();
+scene.add(fireworkGroup);
+
+const fireworks=[];
+const bursts=[];
+const MAX_BURSTS=18;
+
+function makeFireworkGlow(color){
+  const sprite=new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map:glowTexture,
+      color,
+      transparent:true,
+      opacity:1,
+      blending:THREE.AdditiveBlending,
+      depthWrite:false
+    })
+  );
+  sprite.scale.set(.8,.8,1);
+  return sprite;
+}
+
+/* Launch comet */
+function launchFirework(options={}){
+  const x=options.x??rand(-8,8);
+  const z=options.z??rand(-8,6);
+  const targetY=options.targetY??rand(7,12);
+  const color=options.color??randomFireworkColor();
+
+  const startPos=new THREE.Vector3(x,.1,z);
+  const targetPos=new THREE.Vector3(
+    x+rand(-1.4,1.4),
+    targetY,
+    z+rand(-1.5,1.5)
+  );
+
+  const comet=makeFireworkGlow(color);
+  comet.position.copy(startPos);
+  fireworkGroup.add(comet);
+
+  // Long soft trail
+  const trailCount=32;
+  const trailPositions=new Float32Array(trailCount*3);
+
+  const trailGeometry=new THREE.BufferGeometry();
+  trailGeometry.setAttribute(
+    "position",
+    new THREE.BufferAttribute(trailPositions,3)
+  );
+
+  const trailMaterial=new THREE.PointsMaterial({
+    color,
+    size:.12,
+    transparent:true,
+    opacity:.85,
+    blending:THREE.AdditiveBlending,
+    depthWrite:false
+  });
+
+  const trail=new THREE.Points(trailGeometry,trailMaterial);
+  fireworkGroup.add(trail);
+
+  fireworks.push({
+    comet,trail,trailPositions,trailCount,
+    startPos,targetPos,color,
+    elapsed:0,
+    duration:options.duration??rand(1.35,1.85),
+    history:[],
+    burstCount:options.burstCount??Math.floor(rand(130,220))
   });
 }
 
-function updateBursts(dt){
-  for(let i=activeBursts.length-1;i>=0;i--){
-    const b=activeBursts[i];
-    b.age+=dt;
+/* Burst particles */
+function createBurst(position,color,count=180,scale=1){
+  if(bursts.length>=MAX_BURSTS){
+    const old=bursts.shift();
+    fireworkGroup.remove(old.points);
+    fireworkGroup.remove(old.core);
+    old.geometry.dispose();
+    old.material.dispose();
+    old.core.material.dispose();
+  }
 
-    const p=b.points.geometry.attributes.position.array;
+  const positions=new Float32Array(count*3);
+  const colors=new Float32Array(count*3);
+  const velocities=[];
+  const sizes=new Float32Array(count);
 
-    for(let j=0;j<b.count;j++){
-      const k=j*3;
+  for(let i=0;i<count;i++){
+    positions[i*3]=position.x;
+    positions[i*3+1]=position.y;
+    positions[i*3+2]=position.z;
 
-      p[k]+=b.velocity[k]*dt;
-      p[k+1]+=b.velocity[k+1]*dt;
-      p[k+2]+=b.velocity[k+2]*dt;
+    // Full 3D spherical burst
+    const u=rand(-1,1);
+    const theta=Math.random()*Math.PI*2;
+    const s=Math.sqrt(1-u*u);
 
-      // 重力与空气阻力
-      b.velocity[k+1]-=1.35*dt;
-      b.velocity[k]*=.992;
-      b.velocity[k+1]*=.992;
-      b.velocity[k+2]*=.992;
+    const direction=new THREE.Vector3(
+      s*Math.cos(theta),
+      u,
+      s*Math.sin(theta)
+    );
+
+    velocities.push(direction.multiplyScalar(rand(2.5,7.5)*scale));
+
+    const c=color.clone().lerp(
+      randomFireworkColor(),
+      Math.random()*.42
+    );
+
+    colors[i*3]=c.r;
+    colors[i*3+1]=c.g;
+    colors[i*3+2]=c.b;
+
+    sizes[i]=rand(.7,1.8);
+  }
+
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.BufferAttribute(positions,3));
+  geo.setAttribute("color",new THREE.BufferAttribute(colors,3));
+  geo.setAttribute("aSize",new THREE.BufferAttribute(sizes,1));
+
+  const mat=new THREE.PointsMaterial({
+    size:.115,
+    vertexColors:true,
+    transparent:true,
+    opacity:1,
+    blending:THREE.AdditiveBlending,
+    depthWrite:false
+  });
+
+  const points=new THREE.Points(geo,mat);
+  fireworkGroup.add(points);
+
+  const core=makeFireworkGlow(color);
+  core.position.copy(position);
+  core.scale.set(2.2,2.2,1);
+  fireworkGroup.add(core);
+
+  bursts.push({
+    points,geometry:geo,material:mat,
+    positions,velocities,count,
+    age:0,lifetime:rand(1.9,2.8),
+    gravity:rand(1.6,3.2),
+    core
+  });
+
+  // Secondary tiny sparkle shower
+  if(Math.random()<.62){
+    createSecondarySparkles(position,color,Math.floor(count*.24),scale);
+  }
+}
+
+/* Secondary glitter */
+function createSecondarySparkles(position,color,count,scale){
+  const positions=new Float32Array(count*3);
+  const velocities=[];
+
+  for(let i=0;i<count;i++){
+    positions[i*3]=position.x;
+    positions[i*3+1]=position.y;
+    positions[i*3+2]=position.z;
+
+    const u=rand(-1,1);
+    const a=Math.random()*Math.PI*2;
+    const s=Math.sqrt(1-u*u);
+
+    const dir=new THREE.Vector3(
+      s*Math.cos(a),
+      u,
+      s*Math.sin(a)
+    );
+
+    velocities.push(dir.multiplyScalar(rand(1.1,4)*scale));
+  }
+
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.BufferAttribute(positions,3));
+
+  const mat=new THREE.PointsMaterial({
+    color:color.clone().lerp(new THREE.Color("#ffffff"),.45),
+    size:.065,
+    transparent:true,
+    opacity:.9,
+    blending:THREE.AdditiveBlending,
+    depthWrite:false
+  });
+
+  const points=new THREE.Points(geo,mat);
+  fireworkGroup.add(points);
+
+  bursts.push({
+    points,geometry:geo,material:mat,
+    positions,velocities,count,
+    age:0,lifetime:rand(1.3,2.1),
+    gravity:rand(2.2,4),
+    core:null
+  });
+}
+
+/* Opening single comet */
+function openingFirework(){
+  launchFirework({
+    x:0,
+    z:-3.5,
+    targetY:11.2,
+    color:new THREE.Color("#c8f2ff"),
+    duration:1.8,
+    burstCount:250
+  });
+}
+
+/* Opening top and bottom scatter */
+function openingTreeAccents(){
+  createBurst(
+    new THREE.Vector3(0,8.35,0),
+    new THREE.Color("#d9f4ff"),
+    150,.72
+  );
+
+  createBurst(
+    new THREE.Vector3(0,.45,0),
+    new THREE.Color("#d9baff"),
+    190,.8
+  );
+
+  createBurst(
+    new THREE.Vector3(-3.2,.7,1.2),
+    new THREE.Color("#a9eaff"),
+    85,.55
+  );
+
+  createBurst(
+    new THREE.Vector3(3.1,.8,-1.5),
+    new THREE.Color("#f1caff"),
+    85,.55
+  );
+}
+
+/* Firework schedule */
+let nextFireworkTime=4;
+let openingDone=false;
+let accentsDone=false;
+
+function updateFireworks(delta,elapsed){
+
+  // 修改：开场烟花稍晚触发
+  if(elapsed>.45&&!openingDone){
+    openingFirework();
+    openingDone=true;
+  }
+
+  if(elapsed>2.3&&!accentsDone){
+    openingTreeAccents();
+    accentsDone=true;
+  }
+
+  // Repeating fireworks at different positions/depths
+  if(elapsed>nextFireworkTime){
+    const side=Math.random()<.5?-1:1;
+
+    launchFirework({
+      x:rand(4,9)*side,
+      z:rand(-9,5),
+      targetY:rand(6.5,12.5),
+      color:randomFireworkColor(),
+      burstCount:Math.floor(rand(110,210))
+    });
+
+    nextFireworkTime=elapsed+rand(1.35,2.55);
+  }
+
+  // Comet motion
+  for(let i=fireworks.length-1;i>=0;i--){
+    const f=fireworks[i];
+    f.elapsed+=delta;
+
+    const t=clamp(f.elapsed/f.duration,0,1);
+    const eased=t*t*(3-2*t);
+
+    const p=f.startPos.clone().lerp(f.targetPos,eased);
+
+    // Curved trajectory
+    p.y+=Math.sin(t*Math.PI)*.8;
+    p.x+=Math.sin(t*Math.PI*1.4)*.4;
+    p.z+=Math.sin(t*Math.PI)*.35;
+
+    f.comet.position.copy(p);
+
+    f.history.unshift(p.clone());
+    if(f.history.length>f.trailCount)f.history.pop();
+
+    for(let k=0;k<f.trailCount;k++){
+      const hp=f.history[k]||p;
+      f.trailPositions[k*3]=hp.x;
+      f.trailPositions[k*3+1]=hp.y;
+      f.trailPositions[k*3+2]=hp.z;
     }
 
-    b.points.geometry.attributes.position.needsUpdate=true;
-    b.points.material.uniforms.uOpacity.value=
-      Math.max(0,1-b.age/b.life);
+    f.trail.geometry.attributes.position.needsUpdate=true;
+    f.trail.material.opacity=.8*(1-t*.35);
+    f.comet.material.opacity=1-t*.25;
+    f.comet.scale.setScalar(.6+Math.sin(elapsed*15)*.08);
 
-    if(b.age>b.life){
-      scene.remove(b.points);
-      b.points.geometry.dispose();
-      b.points.material.dispose();
-      activeBursts.splice(i,1);
+    if(t>=1){
+      createBurst(
+        f.targetPos,
+        f.color,
+        Math.floor(f.burstCount),
+        1
+      );
+
+      fireworkGroup.remove(f.comet);
+      fireworkGroup.remove(f.trail);
+
+      f.trail.geometry.dispose();
+      f.trail.material.dispose();
+
+      fireworks.splice(i,1);
+    }
+  }
+
+  // Explosion physics
+  for(let i=bursts.length-1;i>=0;i--){
+    const b=bursts[i];
+    b.age+=delta;
+
+    const arr=b.geometry.attributes.position.array;
+    const drag=Math.pow(.986,delta*60);
+
+    for(let k=0;k<b.count;k++){
+      const j=k*3;
+      const v=b.velocities[k];
+
+      v.y-=b.gravity*delta;
+      v.multiplyScalar(drag);
+
+      arr[j]+=v.x*delta;
+      arr[j+1]+=v.y*delta;
+      arr[j+2]+=v.z*delta;
+    }
+
+    b.geometry.attributes.position.needsUpdate=true;
+
+    const life=clamp(1-b.age/b.lifetime,0,1);
+    b.material.opacity=life;
+    b.material.size=.115*(.5+life);
+
+    if(b.core){
+      b.core.material.opacity=life*.38;
+      b.core.scale.setScalar(2.2*(1+b.age*1.3));
+    }
+
+    if(b.age>=b.lifetime){
+      fireworkGroup.remove(b.points);
+      b.geometry.dispose();
+      b.material.dispose();
+
+      if(b.core){
+        fireworkGroup.remove(b.core);
+        b.core.material.dispose();
+      }
+
+      bursts.splice(i,1);
     }
   }
 }
 
-/* =========================
-   开场飞入星星与拖尾
-========================= */
+/* =====================================================
+   SNOW
+===================================================== */
+const snowGeometry=new THREE.BufferGeometry();
+const snowPos=new Float32Array(SNOW_COUNT*3);
+const snowSpeed=new Float32Array(SNOW_COUNT);
 
-const cometGroup=new THREE.Group();
-scene.add(cometGroup);
+for(let i=0;i<SNOW_COUNT;i++){
+  snowPos[i*3]=rand(-13,13);
+  snowPos[i*3+1]=rand(-3,14);
+  snowPos[i*3+2]=rand(-13,13);
+  snowSpeed[i]=rand(.45,1.6);
+}
 
-const cometHead=new THREE.Sprite(
-  new THREE.SpriteMaterial({
-    map:glowTexture,
-    color:0xffeaff,
+snowGeometry.setAttribute(
+  "position",new THREE.BufferAttribute(snowPos,3)
+);
+
+const snow=new THREE.Points(
+  snowGeometry,
+  new THREE.PointsMaterial({
+    color:0xe9e0ff,
+    size:.045,
     transparent:true,
+    opacity:.7,
     blending:THREE.AdditiveBlending,
     depthWrite:false
   })
 );
-cometHead.scale.set(1.15,1.15,1);
-cometGroup.add(cometHead);
+scene.add(snow);
 
-const TRAIL_COUNT=95;
-const trailPositions=new Float32Array(TRAIL_COUNT*3);
-const trailColors=new Float32Array(TRAIL_COUNT*3);
+/* =====================================================
+   BACKGROUND STARS
+===================================================== */
+const bgGeo=new THREE.BufferGeometry();
+const bgPos=[];
 
-for(let i=0;i<TRAIL_COUNT;i++){
-  const t=i/TRAIL_COUNT;
-  const c=new THREE.Color().setHSL(.78-t*.08,.65, .65+t*.3);
-  trailColors[i*3]=c.r;
-  trailColors[i*3+1]=c.g;
-  trailColors[i*3+2]=c.b;
+for(let i=0;i<2200;i++){
+  bgPos.push(rand(-40,40),rand(-20,30),rand(-40,40));
 }
 
-const trailGeometry=new THREE.BufferGeometry();
-trailGeometry.setAttribute(
-  "position",new THREE.BufferAttribute(trailPositions,3)
-);
-trailGeometry.setAttribute(
-  "color",new THREE.BufferAttribute(trailColors,3)
+bgGeo.setAttribute(
+  "position",
+  new THREE.Float32BufferAttribute(bgPos,3)
 );
 
-const trailMaterial=new THREE.PointsMaterial({
-  size:.075,
-  vertexColors:true,
-  transparent:true,
-  opacity:.9,
-  depthWrite:false,
-  blending:THREE.AdditiveBlending
-});
-
-const cometTrail=new THREE.Points(trailGeometry,trailMaterial);
-scene.add(cometTrail);
-
-let cometHistory=[];
-let cometBurstDone=false;
-
-function cometPath(t){
-  // 从左下弧线飞向树顶附近
-  const x=-6.2+6.4*t;
-  const y=.3+8.6*t+1.3*Math.sin(Math.PI*t);
-  const z=4.2-7.0*t;
-  return new THREE.Vector3(x,y,z);
-}
-
-function updateComet(elapsed){
-  const duration=2.25;
-  const t=Math.min(1,Math.max(0,elapsed/duration));
-
-  if(elapsed<duration){
-    const eased=t*t*(3-2*t);
-    const p=cometPath(eased);
-
-    cometHead.position.copy(p);
-    cometHead.visible=true;
-
-    cometHistory.unshift(p.clone());
-    if(cometHistory.length>TRAIL_COUNT)cometHistory.pop();
-
-    for(let i=0;i<TRAIL_COUNT;i++){
-      const hp=cometHistory[i]||p;
-      trailPositions[i*3]=hp.x;
-      trailPositions[i*3+1]=hp.y;
-      trailPositions[i*3+2]=hp.z;
-    }
-
-    trailGeometry.attributes.position.needsUpdate=true;
-    cometTrail.visible=true;
-  }else{
-    cometHead.visible=false;
-    cometTrail.visible=false;
-
-    if(!cometBurstDone){
-      cometBurstDone=true;
-      const p=cometPath(1);
-      createBurst(p,0xf2c5ff,420,3.1);
-      createBurst(new THREE.Vector3(0,8.2,0),0x9bdfff,180,1.7);
-      createBurst(new THREE.Vector3(0,.25,0),0xe6a8ff,200,1.8);
-    }
-  }
-}
-
-/* =========================
-   周期烟花
-========================= */
-
-let nextFireworkTime=4.5;
-
-function launchFirework(){
-  const x=(Math.random()-.5)*8;
-  const z=(Math.random()-.5)*6;
-  const y=5.4+Math.random()*4.2;
-
-  const colorsList=[
-    0xf4baff,
-    0x9edcff,
-    0xe4c1ff,
-    0xffc8e8,
-    0xaabfff
-  ];
-
-  const color=colorsList[
-    Math.floor(Math.random()*colorsList.length)
-  ];
-
-  createBurst(new THREE.Vector3(x,y,z),color,150+Math.floor(Math.random()*140),2.1);
-}
-
-/* =========================
-   星尘点缀
-========================= */
-
-const sparkleCount=180;
-const sparklePos=new Float32Array(sparkleCount*3);
-
-for(let i=0;i<sparkleCount;i++){
-  const a=Math.random()*Math.PI*2;
-  const y=.2+Math.random()*8;
-  const r=(1-y/8)*3.1+Math.random()*.5;
-
-  sparklePos[i*3]=Math.cos(a)*r;
-  sparklePos[i*3+1]=y;
-  sparklePos[i*3+2]=Math.sin(a)*r;
-}
-
-const sparkleGeometry=new THREE.BufferGeometry();
-sparkleGeometry.setAttribute(
-  "position",new THREE.BufferAttribute(sparklePos,3)
+const bgStars=new THREE.Points(
+  bgGeo,
+  new THREE.PointsMaterial({
+    color:0x9e8acb,
+    size:.028,
+    transparent:true,
+    opacity:.6,
+    depthWrite:false
+  })
 );
+scene.add(bgStars);
 
-const sparkleMaterial=new THREE.PointsMaterial({
-  color:0xffdfff,
-  size:.055,
-  transparent:true,
-  opacity:.8,
-  depthWrite:false,
-  blending:THREE.AdditiveBlending
-});
+/* =====================================================
+   LIGHTING
+===================================================== */
+scene.add(new THREE.AmbientLight(0x654b88,.5));
 
-const sparkles=new THREE.Points(sparkleGeometry,sparkleMaterial);
-scene.add(sparkles);
+const purpleLight=new THREE.PointLight(0x9b5cff,22,18);
+purpleLight.position.set(-5,5,4);
+scene.add(purpleLight);
 
-/* =========================
-   模式切换
-========================= */
+const blueLight=new THREE.PointLight(0x7bcfff,17,18);
+blueLight.position.set(5,5,-4);
+scene.add(blueLight);
 
-let mode=0;
+const goldLight=new THREE.PointLight(0xffd49a,12,15);
+goldLight.position.set(0,1,6);
+scene.add(goldLight);
 
-document.getElementById("treeBtn").addEventListener("click",()=>{
-  mode=0;
-  treeUniforms.uMode.value=0;
-});
+/* =====================================================
+   MODE CONTROLS
+===================================================== */
+let targetMode=0;
+let currentMode=0;
 
-document.getElementById("nebulaBtn").addEventListener("click",()=>{
-  mode=1;
-  treeUniforms.uMode.value=1;
-});
+const treeBtn=document.getElementById("treeBtn");
+const nebulaBtn=document.getElementById("nebulaBtn");
 
-/* =========================
-   动画时间轴
-========================= */
-
-let elapsedTotal=0;
-
-function smooth01(x){
-  x=Math.max(0,Math.min(1,x));
-  return x*x*(3-2*x);
+function setMode(mode){
+  targetMode=mode;
+  treeBtn.classList.toggle("active",mode===0);
+  nebulaBtn.classList.toggle("active",mode===1);
 }
+
+treeBtn.addEventListener("click",()=>setMode(0));
+nebulaBtn.addEventListener("click",()=>setMode(1));
+
+/* =====================================================
+   INTRO
+===================================================== */
+let introDone=false;
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+const clock=new THREE.Clock();
 
 function animate(){
   requestAnimationFrame(animate);
 
-  const dt=Math.min(clock.getDelta(),.035);
-  elapsedTotal+=dt;
+  const delta=Math.min(clock.getDelta(),.04);
+  const elapsed=clock.elapsedTime;
 
-  treeUniforms.uTime.value=elapsedTotal;
+  // 修改：开场烟花之后，树从底部平滑逐渐显现
+  const intro=smoothstep(2.35,8.75,elapsed);
 
-  // 开场星星轨迹与爆炸
-  updateComet(elapsedTotal);
+  particleMaterial.uniforms.uTime.value=elapsed;
+  particleMaterial.uniforms.uReveal.value=intro;
 
-  // 树在开场爆炸后从底部逐层生成
-  const treeStart=2.65;
-  const treeDuration=6.2;
-  const reveal=smooth01((elapsedTotal-treeStart)/treeDuration);
+  currentMode+=(targetMode-currentMode)*Math.min(delta*1.6,1);
+  particleMaterial.uniforms.uMode.value=currentMode;
 
-  treeUniforms.uReveal.value=reveal;
+  treeGroup.rotation.y+=delta*.045;
 
-  // 星星轻微呼吸
-  const starPulse=1+.12*Math.sin(elapsedTotal*2.4);
-  topStar.scale.set(1.25*starPulse,1.25*starPulse,1);
+  // Star breathing
+  const starReveal=smoothstep(.72,1,intro);
+  const pulse=1+Math.sin(elapsed*2.4)*.13+
+                Math.sin(elapsed*5.3)*.035;
 
-  // 光环缓慢旋转
-  rings[0].rotation.y=elapsedTotal*.12;
-  rings[1].rotation.y=-elapsedTotal*.09;
-  rings[2].rotation.y=elapsedTotal*.07;
+  star.scale.setScalar(pulse);
+  star.material.opacity=starReveal;
 
-  // 雪花下落
-  const snowArray=snowGeometry.attributes.position.array;
+  starGlow.scale.set(3.8*pulse,3.8*pulse,1);
+  starGlow.material.opacity=
+    starReveal*(.65+.35*Math.sin(elapsed*2.8));
+
+  star.rotation.z=Math.sin(elapsed*.45)*.08;
+
+  rayVertical.scale.y=1.1+Math.sin(elapsed*3)*.4;
+  rayHorizontal.scale.y=1+Math.sin(elapsed*2.5+1)*.3;
+
+  rayVertical.material.opacity=starReveal*.8;
+  rayHorizontal.material.opacity=starReveal*.65;
+
+  starLight.intensity=starReveal*(6+Math.sin(elapsed*3)*2.5);
+
+  // Rings
+  const ringReveal=smoothstep(.05,.52,intro);
+
+  rings.forEach(({points,speed})=>{
+    points.rotation.y+=delta*speed;
+    points.material.opacity=
+      ringReveal*(.72+.13*Math.sin(elapsed*1.6))*(1-currentMode*.55);
+  });
+
+  // Stream animation
+  streams.forEach((s,index)=>{
+    s.stream.rotation.y+=delta*(.07+index*.025);
+
+    const t=(elapsed*.12+s.phaseOffset/(Math.PI*2))%1;
+    const angle=t*Math.PI*2*([1.45,1.25,1.15][index])+s.phaseOffset;
+    const y=.5+t*7.5;
+    const r=2.85+Math.sin(t*13+s.phaseOffset)*.22;
+
+    s.head.position.set(
+      Math.cos(angle)*r,
+      y*[.95,1.02,.88][index],
+      Math.sin(angle)*r
+    );
+
+    s.head.scale.setScalar(.55+Math.sin(elapsed*5+index)*.12);
+
+    const reveal=smoothstep(.25,.9,intro);
+    s.stream.material.opacity=reveal*.72*(1-currentMode*.35);
+    s.head.material.opacity=reveal;
+  });
+
+  // Fireworks
+  updateFireworks(delta,elapsed);
+
+  // Snow
+  const sp=snowGeometry.attributes.position.array;
 
   for(let i=0;i<SNOW_COUNT;i++){
-    const k=i*3;
-    snowArray[k+1]-=snowSpeeds[i]*dt;
-    snowArray[k]+=Math.sin(elapsedTotal*.5+i)*.002;
+    const j=i*3;
 
-    if(snowArray[k+1]<-.2){
-      snowArray[k+1]=11+Math.random()*2;
-      snowArray[k]=(Math.random()-.5)*18;
-      snowArray[k+2]=(Math.random()-.5)*18;
+    sp[j+1]-=snowSpeed[i]*delta;
+    sp[j]+=Math.sin(elapsed*.6+i)*delta*.1;
+
+    if(sp[j+1]<-3){
+      sp[j+1]=rand(10,14);
+      sp[j]=rand(-13,13);
+      sp[j+2]=rand(-13,13);
     }
   }
 
   snowGeometry.attributes.position.needsUpdate=true;
 
-  // 开场结束后进入持续烟花循环
-  if(elapsedTotal>nextFireworkTime){
-    launchFirework();
-    nextFireworkTime=elapsedTotal+1.7+Math.random()*2.2;
+  // Loading overlay
+  if(!introDone&&intro>=1){
+    introDone=true;
+    const loading=document.getElementById("loading");
+    loading.style.opacity="0";
+    setTimeout(()=>loading.remove(),1600);
   }
-
-  updateBursts(dt);
-
-  // 背景闪烁
-  bgMaterial.opacity=.5+.15*Math.sin(elapsedTotal*.4);
-  sparkleMaterial.opacity=.65+.25*Math.sin(elapsedTotal*1.7);
 
   controls.update();
   renderer.render(scene,camera);
-
-  if(elapsedTotal>1.2){
-    const loading=document.getElementById("loading");
-    if(loading){
-      loading.style.opacity="0";
-      setTimeout(()=>loading.remove(),1600);
-    }
-  }
 }
 
 animate();
 
-/* =========================
-   窗口适配
-========================= */
-
+/* =====================================================
+   RESIZE
+===================================================== */
 window.addEventListener("resize",()=>{
-  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.aspect=innerWidth/innerHeight;
   camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
 
-  renderer.setSize(window.innerWidth,window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-
-  treeUniforms.uPixelRatio.value=renderer.getPixelRatio();
+  const ratio=Math.min(devicePixelRatio,2);
+  renderer.setPixelRatio(ratio);
+  particleMaterial.uniforms.uPixelRatio.value=ratio;
 });
 </script>
 </body>
