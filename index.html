@@ -3,91 +3,81 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dreamy Particle Christmas Tree</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dream Particle Christmas</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{
-  width:100%;height:100%;overflow:hidden;
-  background:#03020a;font-family:Arial,sans-serif
-}
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#03020a}
 canvas{display:block}
 #hint{
-  position:fixed;top:26px;left:50%;transform:translateX(-50%);
-  color:rgba(235,215,255,.65);font-size:11px;
-  letter-spacing:4px;z-index:5;pointer-events:none;
-  white-space:nowrap
+ position:fixed;top:25px;left:50%;transform:translateX(-50%);
+ z-index:5;color:#dfc6ff99;font:11px Arial;letter-spacing:4px;
+ white-space:nowrap;pointer-events:none
 }
 #ui{
-  position:fixed;left:50%;bottom:32px;transform:translateX(-50%);
-  display:flex;gap:12px;z-index:10
+ position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
+ display:flex;gap:12px;z-index:5
 }
-#ui button{
-  padding:11px 26px;border-radius:30px;
-  border:1px solid rgba(225,185,255,.5);
-  background:rgba(25,12,43,.65);backdrop-filter:blur(12px);
-  color:#f4dfff;letter-spacing:2px;font-size:12px;
-  cursor:pointer;transition:.3s
+button{
+ padding:11px 26px;border:1px solid #dfbaff88;border-radius:30px;
+ background:#190c2ba8;color:#f4dfff;letter-spacing:2px;
+ cursor:pointer;backdrop-filter:blur(10px)
 }
-#ui button:hover,#ui button.active{
-  background:rgba(190,125,255,.25);
-  box-shadow:0 0 25px rgba(205,140,255,.4);
-  border-color:#e8c5ff
+button.active,button:hover{
+ background:#bd7dff40;box-shadow:0 0 24px #ce8cff66;border-color:#edcaff
 }
 #loading{
-  position:fixed;inset:0;display:flex;align-items:center;
-  justify-content:center;color:#d9baff;font-size:12px;
-  letter-spacing:5px;z-index:20;background:#03020a;
-  transition:opacity 1.5s
+ position:fixed;inset:0;display:grid;place-items:center;z-index:20;
+ background:#03020a;color:#d9baff;font:11px Arial;letter-spacing:5px;
+ transition:opacity 1.4s
 }
 </style>
 </head>
-
 <body>
-<div id="loading">AWAKENING THE COSMOS</div>
+<div id="loading">PARTICLES ARE FINDING THEIR FORM</div>
 <div id="hint">A LITTLE UNIVERSE OF CHRISTMAS</div>
-
 <div id="ui">
-  <button id="treeBtn" class="active">TREE</button>
-  <button id="nebulaBtn">NEBULA</button>
+<button id="treeBtn" class="active">TREE</button>
+<button id="nebulaBtn">NEBULA</button>
 </div>
 
 <script type="importmap">
 {
-  "imports":{
-    "three":"https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js",
-    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.179.1/examples/jsm/"
-  }
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.179.1/examples/jsm/"
+ }
 }
 </script>
 
 <script type="module">
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {EffectComposer} from "three/addons/postprocessing/EffectComposer.js";
+import {RenderPass} from "three/addons/postprocessing/RenderPass.js";
+import {UnrealBloomPass} from "three/addons/postprocessing/UnrealBloomPass.js";
 
-/* =========================
-   SCENE
-========================= */
+/* ================= SCENE ================= */
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x03020a);
-scene.fog=new THREE.FogExp2(0x03020a,0.012);
+scene.fog=new THREE.FogExp2(0x03020a,.009);
 
-const camera=new THREE.PerspectiveCamera(
-  43,innerWidth/innerHeight,0.1,100
-);
+const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,100);
 camera.position.set(9.5,8.1,12.5);
-camera.lookAt(0,3.8,0);
 
-const renderer=new THREE.WebGLRenderer({
-  antialias:true,powerPreference:"high-performance"
-});
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.35;
+renderer.toneMappingExposure=1.2;
 document.body.appendChild(renderer.domElement);
+
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+composer.addPass(new UnrealBloomPass(
+ new THREE.Vector2(innerWidth,innerHeight),1.45,.75,.12
+));
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
@@ -98,515 +88,430 @@ controls.maxDistance=24;
 controls.maxPolarAngle=Math.PI*.82;
 controls.target.set(0,3.8,0);
 
-const treeGroup=new THREE.Group();
-scene.add(treeGroup);
+const world=new THREE.Group();
+scene.add(world);
 
-const TREE_HEIGHT=8;
-const TREE_RADIUS=2.55;
-const COUNT=32000;
-const SNOW_COUNT=1700;
-
+const H=8,R=2.55,N=30000,SNOW=1500;
 const rand=(a,b)=>a+Math.random()*(b-a);
-
-function chooseColor(){
-  const palette=[
-    "#f4c9ff","#d59aff","#b9a0ff","#f5b4e6",
-    "#a9dfff","#f5e7ff","#e8c5ff","#c7b6ff"
-  ];
-  return new THREE.Color(palette[Math.floor(Math.random()*palette.length)]);
+const palette=["#f4c9ff","#d59aff","#b9a0ff","#f5b4e6",
+               "#a9dfff","#f5e7ff","#e8c5ff","#c7b6ff"];
+function pickColor(){
+ return new THREE.Color(palette[(Math.random()*palette.length)|0]);
+}
+function smooth(x){
+ x=Math.max(0,Math.min(1,x));
+ return x*x*x*(x*(x*6-15)+10);
 }
 
-/* =========================
-   PARTICLE SHADERS
-========================= */
+/* ============ PARTICLE SHADERS ============ */
 const vertexShader=`
-uniform float uTime;
-uniform float uMode;
-uniform float uReveal;
-uniform float uPixelRatio;
-
-attribute vec3 aNebula;
-attribute vec3 aStart;
-attribute vec3 aColor;
-attribute float aSize;
-attribute float aPhase;
-
+uniform float uTime,uMode,uReveal,uPixelRatio;
+attribute vec3 aNebula,aStart,aColor;
+attribute float aSize,aPhase;
 varying vec3 vColor;
 varying float vAlpha;
-
 void main(){
-  vec3 introPos=mix(aStart,position,uReveal);
-  vec3 p=mix(introPos,aNebula,uMode);
+ vec3 intro=mix(aStart,position,uReveal);
+ vec3 p=mix(intro,aNebula,uMode);
 
-  float t=uTime;
-  float breathe=sin(t*.8+aPhase)*.035;
-  float drift=sin(t*.55+aPhase*2.)*.018;
+ float breath=sin(uTime*.85+aPhase)*.022;
+ p.x+=breath+sin(uTime*.5+aPhase*2.)*.015;
+ p.y+=cos(uTime*.7+aPhase)*.02;
+ p.z+=sin(uTime*.6+aPhase*1.7)*.02;
 
-  p.x+=breathe+drift;
-  p.y+=cos(t*.7+aPhase)*.025;
-  p.z+=sin(t*.6+aPhase*1.7)*.025;
+ vColor=aColor;
+ vAlpha=.76+.24*sin(uTime*2.1+aPhase*3.);
 
-  vColor=aColor;
-  vAlpha=.7+.3*sin(t*2.2+aPhase*3.);
-
-  vec4 mv=modelViewMatrix*vec4(p,1.);
-  gl_PointSize=clamp(aSize*uPixelRatio*(32./-mv.z),1.,17.);
-  gl_Position=projectionMatrix*mv;
-}
-`;
+ vec4 mv=modelViewMatrix*vec4(p,1.);
+ gl_PointSize=clamp(aSize*uPixelRatio*(31./-mv.z),1.,16.);
+ gl_Position=projectionMatrix*mv;
+}`;
 
 const fragmentShader=`
 varying vec3 vColor;
 varying float vAlpha;
-
 void main(){
-  vec2 uv=gl_PointCoord-.5;
-  float d=length(uv);
-  if(d>.5)discard;
+ vec2 q=gl_PointCoord-.5;
+ float d=length(q);
+ if(d>.5)discard;
+ float core=exp(-d*22.);
+ float halo=exp(-d*7.);
+ gl_FragColor=vec4(vColor*(1.+halo*1.5),(core*.88+halo*.4)*vAlpha);
+}`;
 
-  float core=exp(-d*21.);
-  float halo=exp(-d*7.);
-  float alpha=(core*.9+halo*.42)*vAlpha;
+/* ============ TREE PARTICLES ============ */
+const positions=new Float32Array(N*3);
+const starts=new Float32Array(N*3);
+const nebula=new Float32Array(N*3);
+const colors=new Float32Array(N*3);
+const sizes=new Float32Array(N);
+const phases=new Float32Array(N);
 
-  gl_FragColor=vec4(vColor*(1.+halo*1.6),alpha);
-}
-`;
+for(let i=0;i<N;i++){
+ const k=i*3;
+ const t=Math.pow(Math.random(),.78);
+ const y=.18+t*H;
+ const rad=R*(1-t);
+ const a=Math.random()*Math.PI*2;
+ const r=rad*(.56+Math.random()*.44);
 
-/* =========================
-   BUILD TREE PARTICLES
-========================= */
-const pos=new Float32Array(COUNT*3);
-const nebula=new Float32Array(COUNT*3);
-const start=new Float32Array(COUNT*3);
-const color=new Float32Array(COUNT*3);
-const size=new Float32Array(COUNT);
-const phase=new Float32Array(COUNT);
+ positions[k]=Math.cos(a)*r;
+ positions[k+1]=y;
+ positions[k+2]=Math.sin(a)*r;
 
-for(let i=0;i<COUNT;i++){
-  const j=i*3;
+ // 开场随机分布在全屏空间
+ starts[k]=rand(-13,13);
+ starts[k+1]=rand(-5,14);
+ starts[k+2]=rand(-13,13);
 
-  // Cone tree shape with a slightly irregular natural outline
-  const t=Math.pow(Math.random(),.78);
-  const y=.2+t*TREE_HEIGHT;
-  const radius=TREE_RADIUS*(1-t);
-  const angle=Math.random()*Math.PI*2;
-  const r=radius*(.58+Math.random()*.42);
+ // 星云散开目标
+ const arm=(Math.random()*6)|0;
+ const na=a*1.65+arm*Math.PI/3+rand(-.9,.9);
+ const nr=rand(.8,7.4);
+ nebula[k]=Math.cos(na)*nr;
+ nebula[k+1]=rand(-2.5,6.5);
+ nebula[k+2]=Math.sin(na)*nr;
 
-  pos[j]=Math.cos(angle)*r;
-  pos[j+1]=y;
-  pos[j+2]=Math.sin(angle)*r;
-
-  // Initial full-screen surrounding particle shell
-  const shellAngle=Math.random()*Math.PI*2;
-  const shellY=rand(-5,12);
-  const shellR=rand(7,15);
-  start[j]=Math.cos(shellAngle)*shellR;
-  start[j+1]=shellY;
-  start[j+2]=Math.sin(shellAngle)*shellR;
-
-  // Nebula spiral destination
-  const arm=Math.floor(Math.random()*5);
-  const na=angle*1.7+arm*Math.PI*2/5+rand(-.8,.8);
-  const nr=rand(.7,7.2);
-  nebula[j]=Math.cos(na)*nr;
-  nebula[j+1]=rand(-2.6,6.3);
-  nebula[j+2]=Math.sin(na)*nr;
-
-  const c=chooseColor();
-  color[j]=c.r;color[j+1]=c.g;color[j+2]=c.b;
-  size[i]=rand(1.5,4.3);
-  phase[i]=Math.random()*Math.PI*2;
+ const c=pickColor();
+ colors[k]=c.r;colors[k+1]=c.g;colors[k+2]=c.b;
+ sizes[i]=rand(1.45,4.1);
+ phases[i]=Math.random()*Math.PI*2;
 }
 
-const geometry=new THREE.BufferGeometry();
-geometry.setAttribute("position",new THREE.BufferAttribute(pos,3));
-geometry.setAttribute("aNebula",new THREE.BufferAttribute(nebula,3));
-geometry.setAttribute("aStart",new THREE.BufferAttribute(start,3));
-geometry.setAttribute("aColor",new THREE.BufferAttribute(color,3));
-geometry.setAttribute("aSize",new THREE.BufferAttribute(size,1));
-geometry.setAttribute("aPhase",new THREE.BufferAttribute(phase,1));
+const pg=new THREE.BufferGeometry();
+pg.setAttribute("position",new THREE.BufferAttribute(positions,3));
+pg.setAttribute("aStart",new THREE.BufferAttribute(starts,3));
+pg.setAttribute("aNebula",new THREE.BufferAttribute(nebula,3));
+pg.setAttribute("aColor",new THREE.BufferAttribute(colors,3));
+pg.setAttribute("aSize",new THREE.BufferAttribute(sizes,1));
+pg.setAttribute("aPhase",new THREE.BufferAttribute(phases,1));
 
-const particleMaterial=new THREE.ShaderMaterial({
-  uniforms:{
-    uTime:{value:0},
-    uMode:{value:0},
-    uReveal:{value:0},
-    uPixelRatio:{value:Math.min(devicePixelRatio,2)}
-  },
-  vertexShader,fragmentShader,
-  transparent:true,
-  depthWrite:false,
-  blending:THREE.AdditiveBlending
+const pm=new THREE.ShaderMaterial({
+ uniforms:{
+  uTime:{value:0},uMode:{value:0},uReveal:{value:0},
+  uPixelRatio:{value:Math.min(devicePixelRatio,2)}
+ },
+ vertexShader,fragmentShader,
+ transparent:true,depthWrite:false,
+ blending:THREE.AdditiveBlending
 });
+world.add(new THREE.Points(pg,pm));
 
-const treeParticles=new THREE.Points(geometry,particleMaterial);
-treeGroup.add(treeParticles);
+/* ============ ROOT-UP GLOWING TREE OUTLINE ============ */
+const traceGroup=new THREE.Group();
+world.add(traceGroup);
+const traces=[];
 
-/* =========================
-   STAR + DREAMY GLOW
-========================= */
-const starShape=new THREE.Shape();
-const outer=.42,inner=.18;
+// 每条枝条用渐进 drawRange 从根部向外生长
+function makeBranch(side,tier){
+ const y=.55+tier*.91;
+ const baseR=R*(1-y/H)*.98;
+ const length=Math.max(.12,baseR*.98);
+ const pts=[new THREE.Vector3(0,y-.16,.12)];
 
-for(let i=0;i<10;i++){
-  const r=i%2===0?outer:inner;
-  const a=i*Math.PI/5-Math.PI/2;
-  const x=Math.cos(a)*r,y=Math.sin(a)*r;
-  if(i===0)starShape.moveTo(x,y);
-  else starShape.lineTo(x,y);
+ for(let s=0;s<=100;s++){
+  const u=s/100;
+  pts.push(new THREE.Vector3(
+   side*length*u,
+   y+u*(.34-tier*.018)+Math.sin(u*Math.PI)*.13,
+   .12+Math.sin(u*Math.PI*1.3+tier*.55)*(.13+baseR*.09)
+  ));
+ }
+
+ const curve=new THREE.CatmullRomCurve3(pts);
+ const samples=curve.getPoints(160);
+ const geo=new THREE.BufferGeometry().setFromPoints(samples);
+ geo.setDrawRange(0,0);
+
+ const hex=tier%3===0?0xbfeaff:tier%3===1?0xe7c7ff:0xffdba1;
+ const mat=new THREE.LineBasicMaterial({
+  color:hex,transparent:true,opacity:.95,
+  blending:THREE.AdditiveBlending
+ });
+ const line=new THREE.Line(geo,mat);
+ traceGroup.add(line);
+ traces.push({geo,line,total:samples.length,tier,side});
 }
-starShape.closePath();
+
+for(let tier=0;tier<8;tier++){
+ makeBranch(-1,tier);
+ makeBranch(1,tier);
+}
+
+// 中央树干描边
+const trunkPoints=[];
+for(let i=0;i<=240;i++){
+ trunkPoints.push(new THREE.Vector3(0,i/240*H,.08));
+}
+const trunkGeo=new THREE.BufferGeometry().setFromPoints(trunkPoints);
+trunkGeo.setDrawRange(0,0);
+const trunkLine=new THREE.Line(
+ trunkGeo,
+ new THREE.LineBasicMaterial({
+  color:0xffdca8,transparent:true,opacity:.95,
+  blending:THREE.AdditiveBlending
+ })
+);
+traceGroup.add(trunkLine);
+
+/* ============ ENLARGED BASE RINGS ============ */
+function createRing(radius,count,hex,speed,y){
+ const arr=new Float32Array(count*3);
+ for(let i=0;i<count;i++){
+  const a=Math.random()*Math.PI*2;
+  const r=radius*rand(.94,1.08);
+  arr[i*3]=Math.cos(a)*r;
+  arr[i*3+1]=rand(-.08,.08);
+  arr[i*3+2]=Math.sin(a)*r;
+ }
+ const g=new THREE.BufferGeometry();
+ g.setAttribute("position",new THREE.BufferAttribute(arr,3));
+ const m=new THREE.PointsMaterial({
+  color:hex,size:.052,transparent:true,opacity:.82,
+  blending:THREE.AdditiveBlending,depthWrite:false
+ });
+ const p=new THREE.Points(g,m);
+ p.position.y=y;
+ world.add(p);
+ return {p,speed};
+}
+const rings=[
+ createRing(4.9,1450,0xe8b3ff,.15,.13),
+ createRing(5.8,1750,0xa9caff,-.11,.07),
+ createRing(6.7,2100,0xffdca8,.08,.01)
+];
+
+/* ============ BLUE / SILVER / GOLD STREAMS ============ */
+const streams=[];
+function createStream(hex,phase,turns,vertical){
+ const count=1200,arr=new Float32Array(count*3);
+ for(let i=0;i<count;i++){
+  const t=i/(count-1);
+  const a=t*Math.PI*2*turns+phase;
+  const r=2.78+Math.sin(t*15+phase)*.2;
+  arr[i*3]=Math.cos(a)*r;
+  arr[i*3+1]=.35+t*7.6*vertical;
+  arr[i*3+2]=Math.sin(a)*r;
+ }
+ const g=new THREE.BufferGeometry();
+ g.setAttribute("position",new THREE.BufferAttribute(arr,3));
+ const p=new THREE.Points(g,new THREE.PointsMaterial({
+  color:hex,size:.038,transparent:true,opacity:.72,
+  blending:THREE.AdditiveBlending,depthWrite:false
+ }));
+ world.add(p);
+
+ const head=new THREE.Mesh(
+  new THREE.SphereGeometry(.065,10,10),
+  new THREE.MeshBasicMaterial({color:hex,blending:THREE.AdditiveBlending})
+ );
+ world.add(head);
+ streams.push({p,head,phase,turns,vertical,hex});
+}
+createStream(0x8edbff,.2,1.5,.96);
+createStream(0xe5efff,2.3,1.28,1.02);
+createStream(0xffd88c,4.2,1.18,.89);
+
+/* ============ DREAM STAR ============ */
+const shape=new THREE.Shape();
+for(let i=0;i<10;i++){
+ const r=i%2===0?.42:.18;
+ const a=i*Math.PI/5-Math.PI/2;
+ const x=Math.cos(a)*r,y=Math.sin(a)*r;
+ if(i===0)shape.moveTo(x,y);else shape.lineTo(x,y);
+}
+shape.closePath();
 
 const star=new THREE.Mesh(
-  new THREE.ShapeGeometry(starShape),
-  new THREE.MeshBasicMaterial({
-    color:0xffe7ff,
-    side:THREE.DoubleSide,
-    blending:THREE.AdditiveBlending
-  })
+ new THREE.ShapeGeometry(shape),
+ new THREE.MeshBasicMaterial({
+  color:0xffeaff,side:THREE.DoubleSide,
+  blending:THREE.AdditiveBlending
+ })
 );
-star.position.set(0,TREE_HEIGHT+.48,0);
-treeGroup.add(star);
+star.position.set(0,H+.48,.05);
+world.add(star);
 
-// Canvas-generated radial glow texture
-const glowCanvas=document.createElement("canvas");
-glowCanvas.width=glowCanvas.height=256;
-const ctx=glowCanvas.getContext("2d");
-const grad=ctx.createRadialGradient(128,128,3,128,128,128);
+// Soft radial glow sprite
+const cv=document.createElement("canvas");
+cv.width=cv.height=256;
+const cx=cv.getContext("2d");
+const grad=cx.createRadialGradient(128,128,2,128,128,128);
 grad.addColorStop(0,"rgba(255,255,255,1)");
-grad.addColorStop(.12,"rgba(255,220,255,.95)");
-grad.addColorStop(.3,"rgba(220,150,255,.48)");
-grad.addColorStop(.6,"rgba(165,100,255,.15)");
-grad.addColorStop(1,"rgba(120,70,255,0)");
-ctx.fillStyle=grad;
-ctx.fillRect(0,0,256,256);
+grad.addColorStop(.12,"rgba(255,225,255,.95)");
+grad.addColorStop(.3,"rgba(220,150,255,.5)");
+grad.addColorStop(.62,"rgba(150,95,255,.14)");
+grad.addColorStop(1,"rgba(100,50,255,0)");
+cx.fillStyle=grad;
+cx.fillRect(0,0,256,256);
 
-const glowTexture=new THREE.CanvasTexture(glowCanvas);
-const starGlowSprite=new THREE.Sprite(
-  new THREE.SpriteMaterial({
-    map:glowTexture,
-    color:0xe8aaff,
-    transparent:true,
-    blending:THREE.AdditiveBlending,
-    depthWrite:false
-  })
-);
-starGlowSprite.position.copy(star.position);
-starGlowSprite.scale.set(3.4,3.4,1);
-treeGroup.add(starGlowSprite);
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({
+ map:new THREE.CanvasTexture(cv),color:0xe9b2ff,
+ transparent:true,blending:THREE.AdditiveBlending,depthWrite:false
+}));
+glow.position.copy(star.position);
+glow.scale.set(3.6,3.6,1);
+world.add(glow);
 
-// Cross flare rays
-const rayMaterial=new THREE.MeshBasicMaterial({
-  color:0xffe7ff,
-  transparent:true,
-  opacity:.75,
-  blending:THREE.AdditiveBlending,
-  depthWrite:false
+const flareMat=new THREE.MeshBasicMaterial({
+ color:0xffedff,transparent:true,opacity:.75,
+ blending:THREE.AdditiveBlending,depthWrite:false
 });
+const flare1=new THREE.Mesh(new THREE.PlaneGeometry(.045,1.7),flareMat);
+flare1.position.copy(star.position);world.add(flare1);
+const flare2=new THREE.Mesh(new THREE.PlaneGeometry(.045,1.3),flareMat.clone());
+flare2.position.copy(star.position);flare2.rotation.z=Math.PI/2;world.add(flare2);
 
-const ray1=new THREE.Mesh(new THREE.PlaneGeometry(.055,1.5),rayMaterial);
-ray1.position.copy(star.position);
-treeGroup.add(ray1);
-
-const ray2=new THREE.Mesh(new THREE.PlaneGeometry(.055,1.15),rayMaterial.clone());
-ray2.position.copy(star.position);
-ray2.rotation.z=Math.PI/2;
-treeGroup.add(ray2);
-
-const starLight=new THREE.PointLight(0xe5a4ff,8,7);
+const starLight=new THREE.PointLight(0xe5a4ff,7,7);
 starLight.position.copy(star.position);
-treeGroup.add(starLight);
+world.add(starLight);
 
-/* =========================
-   EXPANDED BASE PARTICLE HALOS
-========================= */
-function createRing(radius,count,colorHex,speed,y){
-  const g=new THREE.BufferGeometry();
-  const arr=new Float32Array(count*3);
-
-  for(let i=0;i<count;i++){
-    const a=Math.random()*Math.PI*2;
-    const r=radius*rand(.92,1.09);
-    arr[i*3]=Math.cos(a)*r;
-    arr[i*3+1]=rand(-.09,.09);
-    arr[i*3+2]=Math.sin(a)*r;
-  }
-
-  g.setAttribute("position",new THREE.BufferAttribute(arr,3));
-
-  const m=new THREE.PointsMaterial({
-    color:colorHex,size:.055,
-    transparent:true,opacity:.85,
-    blending:THREE.AdditiveBlending,
-    depthWrite:false,sizeAttenuation:true
-  });
-
-  const points=new THREE.Points(g,m);
-  points.position.y=y;
-  treeGroup.add(points);
-  return {points,speed};
+/* ============ SNOW + BACKGROUND STARS ============ */
+const snowPos=new Float32Array(SNOW*3);
+const snowSpeed=new Float32Array(SNOW);
+for(let i=0;i<SNOW;i++){
+ snowPos[i*3]=rand(-13,13);
+ snowPos[i*3+1]=rand(-3,14);
+ snowPos[i*3+2]=rand(-13,13);
+ snowSpeed[i]=rand(.4,1.5);
 }
-
-// Increased from previous ~3.75 to 4.8 / 5.6 / 6.4
-const rings=[
-  createRing(4.8,1500,0xe8b3ff,.16,.14),
-  createRing(5.6,1800,0xa9caff,-.12,.08),
-  createRing(6.4,2100,0xffdca8,.085,.02)
-];
-
-/* =========================
-   ORBITING LIGHT STREAMS
-========================= */
-function createStream(colorHex,phaseOffset,verticalScale,turns){
-  const count=900;
-  const points=[];
-  const curvePositions=new Float32Array(count*3);
-
-  for(let i=0;i<count;i++){
-    const t=i/(count-1);
-    const angle=t*Math.PI*2*turns+phaseOffset;
-    const y=.5+t*7.5;
-    const r=2.85+Math.sin(t*13+phaseOffset)*.22;
-
-    curvePositions[i*3]=Math.cos(angle)*r;
-    curvePositions[i*3+1]=y*verticalScale;
-    curvePositions[i*3+2]=Math.sin(angle)*r;
-  }
-
-  const g=new THREE.BufferGeometry();
-  g.setAttribute("position",new THREE.BufferAttribute(curvePositions,3));
-
-  const m=new THREE.PointsMaterial({
-    color:colorHex,
-    size:.045,
-    transparent:true,
-    opacity:.75,
-    blending:THREE.AdditiveBlending,
-    depthWrite:false
-  });
-
-  const stream=new THREE.Points(g,m);
-  stream.rotation.y=phaseOffset;
-  treeGroup.add(stream);
-
-  // Bright travelling sparkle heads
-  const head=new THREE.Mesh(
-    new THREE.SphereGeometry(.075,8,8),
-    new THREE.MeshBasicMaterial({
-      color:colorHex,
-      blending:THREE.AdditiveBlending
-    })
-  );
-  treeGroup.add(head);
-
-  return {stream,head,phaseOffset,colorHex};
-}
-
-const streams=[
-  createStream(0x8edbff,0,.95,1.45),
-  createStream(0xd8e7ff,2.2,1.02,1.25),
-  createStream(0xffd88c,4.1,.88,1.15)
-];
-
-/* =========================
-   SNOW
-========================= */
-const snowGeometry=new THREE.BufferGeometry();
-const snowPos=new Float32Array(SNOW_COUNT*3);
-const snowSpeed=new Float32Array(SNOW_COUNT);
-
-for(let i=0;i<SNOW_COUNT;i++){
-  snowPos[i*3]=rand(-13,13);
-  snowPos[i*3+1]=rand(-3,14);
-  snowPos[i*3+2]=rand(-13,13);
-  snowSpeed[i]=rand(.45,1.6);
-}
-
-snowGeometry.setAttribute(
-  "position",new THREE.BufferAttribute(snowPos,3)
-);
-
-const snow=new THREE.Points(
-  snowGeometry,
-  new THREE.PointsMaterial({
-    color:0xe9e0ff,size:.045,
-    transparent:true,opacity:.7,
-    blending:THREE.AdditiveBlending,
-    depthWrite:false
-  })
-);
+const snowGeo=new THREE.BufferGeometry();
+snowGeo.setAttribute("position",new THREE.BufferAttribute(snowPos,3));
+const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({
+ color:0xe9e0ff,size:.04,transparent:true,opacity:.7,
+ blending:THREE.AdditiveBlending,depthWrite:false
+}));
 scene.add(snow);
 
-/* =========================
-   BACKGROUND STARS
-========================= */
+const bg=[];
+for(let i=0;i<1900;i++)bg.push(rand(-40,40),rand(-20,30),rand(-40,40));
 const bgGeo=new THREE.BufferGeometry();
-const bgPos=[];
+bgGeo.setAttribute("position",new THREE.Float32BufferAttribute(bg,3));
+scene.add(new THREE.Points(bgGeo,new THREE.PointsMaterial({
+ color:0x9e8acb,size:.026,transparent:true,opacity:.55,depthWrite:false
+})));
 
-for(let i=0;i<2200;i++){
-  bgPos.push(rand(-40,40),rand(-20,30),rand(-40,40));
-}
-bgGeo.setAttribute("position",new THREE.Float32BufferAttribute(bgPos,3));
+/* ============ LIGHTING ============ */
+scene.add(new THREE.AmbientLight(0x654b88,.45));
+const light1=new THREE.PointLight(0x9b5cff,20,18);
+light1.position.set(-5,5,4);scene.add(light1);
+const light2=new THREE.PointLight(0x7bcfff,15,18);
+light2.position.set(5,5,-4);scene.add(light2);
+const light3=new THREE.PointLight(0xffd49a,10,15);
+light3.position.set(0,1,6);scene.add(light3);
 
-const bgStars=new THREE.Points(
-  bgGeo,
-  new THREE.PointsMaterial({
-    color:0x9e8acb,size:.028,
-    transparent:true,opacity:.6,
-    depthWrite:false
-  })
-);
-scene.add(bgStars);
-
-/* =========================
-   LIGHTING
-========================= */
-scene.add(new THREE.AmbientLight(0x654b88,.5));
-
-const purpleLight=new THREE.PointLight(0x9b5cff,22,18);
-purpleLight.position.set(-5,5,4);
-scene.add(purpleLight);
-
-const blueLight=new THREE.PointLight(0x7bcfff,17,18);
-blueLight.position.set(5,5,-4);
-scene.add(blueLight);
-
-const goldLight=new THREE.PointLight(0xffd49a,12,15);
-goldLight.position.set(0,1,6);
-scene.add(goldLight);
-
-/* =========================
-   MODE CONTROLS
-========================= */
-let targetMode=0;
-let currentMode=0;
-
+/* ============ TREE / NEBULA BUTTONS ============ */
+let targetMode=0,currentMode=0;
 const treeBtn=document.getElementById("treeBtn");
 const nebulaBtn=document.getElementById("nebulaBtn");
-
-function setMode(mode){
-  targetMode=mode;
-  treeBtn.classList.toggle("active",mode===0);
-  nebulaBtn.classList.toggle("active",mode===1);
+function setMode(m){
+ targetMode=m;
+ treeBtn.classList.toggle("active",m===0);
+ nebulaBtn.classList.toggle("active",m===1);
 }
-treeBtn.addEventListener("click",()=>setMode(0));
-nebulaBtn.addEventListener("click",()=>setMode(1));
+treeBtn.onclick=()=>setMode(0);
+nebulaBtn.onclick=()=>setMode(1);
 
-/* =========================
-   INTRO REVEAL
-========================= */
-let intro=0;
-let introDone=false;
-
-// smootherstep
-function smoothstep(a,b,x){
-  x=Math.max(0,Math.min(1,(x-a)/(b-a)));
-  return x*x*x*(x*(x*6-15)+10);
-}
-
-/* =========================
-   ANIMATION
-========================= */
+/* ============ CINEMATIC SEQUENCE ============ */
 const clock=new THREE.Clock();
+let elapsed=0,loadingHidden=false;
 
 function animate(){
-  requestAnimationFrame(animate);
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.035);
+ elapsed+=dt;
 
-  const delta=Math.min(clock.getDelta(),.04);
-  const elapsed=clock.elapsedTime;
+ // 0~5.5s: spatial particles slowly attract and condense into tree
+ const gather=smooth(elapsed/5.5);
+ pm.uniforms.uReveal.value=gather;
+ pm.uniforms.uTime.value=elapsed;
 
-  // Intro: particle storm gradually condenses into the tree
-  intro=Math.min(1,intro+delta*.19);
-  const reveal=smoothstep(0,1,intro);
+ // Smooth morph between tree and nebula
+ currentMode+=(targetMode-currentMode)*Math.min(dt*1.35,1);
+ pm.uniforms.uMode.value=currentMode;
 
-  particleMaterial.uniforms.uTime.value=elapsed;
-  particleMaterial.uniforms.uReveal.value=reveal;
+ // Progressive outline: trunk first, then lower-to-upper branches
+ const trunkProgress=smooth((elapsed-4.6)/3.3);
+ trunkGeo.setDrawRange(0,Math.floor(241*trunkProgress));
 
-  // Do not permit nebula mode to interrupt initial formation
-  currentMode+=(targetMode-currentMode)*Math.min(delta*1.6,1);
-  particleMaterial.uniforms.uMode.value=currentMode;
+ const branchProgress=Math.max(0,(elapsed-5.0)/3.5);
+ traces.forEach(item=>{
+  const tierProgress=item.tier/7;
+  const local=smooth((branchProgress-tierProgress*.72)*2.8);
+  item.geo.setDrawRange(0,Math.floor(item.total*local));
+  item.line.material.opacity=.92*(1-currentMode*.8);
+ });
 
-  // Slow cinematic rotation
-  treeGroup.rotation.y+=delta*.045;
+ // Settled tree gently breathes, not harshly flickering
+ const formed=smooth((elapsed-8.3)/1.4);
+ const breathing=1+Math.sin(elapsed*1.65)*.012*formed;
+ world.scale.setScalar(breathing);
+ world.rotation.y+=dt*.038;
 
-  // Dreamy star pulsing
-  const pulse=1+Math.sin(elapsed*2.4)*.13+
-                Math.sin(elapsed*5.3)*.035;
-  star.scale.set(pulse,pulse,pulse);
+ // Star fluorescent pulse
+ const pulse=1+Math.sin(elapsed*2.5)*.13+Math.sin(elapsed*5.1)*.035;
+ star.scale.setScalar(pulse);
+ glow.scale.set(3.6*pulse,3.6*pulse,1);
+ glow.material.opacity=.72+.25*Math.sin(elapsed*2.7);
+ flare1.scale.y=1.1+Math.sin(elapsed*3)*.35;
+ flare2.scale.y=1+Math.sin(elapsed*2.4+1)*.28;
+ starLight.intensity=6+Math.sin(elapsed*3)*2.4;
 
-  starGlowSprite.scale.set(3.4*pulse,3.4*pulse,1);
-  starGlowSprite.material.opacity=.7+.3*Math.sin(elapsed*2.8);
-  star.rotation.z=Math.sin(elapsed*.45)*.08;
-  ray1.scale.y=1.1+Math.sin(elapsed*3)*.35;
-  ray2.scale.y=1.0+Math.sin(elapsed*2.5+1)*.3;
-  starLight.intensity=6+Math.sin(elapsed*3)*2.5;
+ // Base rings
+ rings.forEach(({p,speed})=>{
+  p.rotation.y+=dt*speed;
+  p.material.opacity=(.7+.12*Math.sin(elapsed*1.4))*(1-currentMode*.5);
+ });
 
-  // Three enlarged rings, rotating in different directions
-  rings.forEach(({points,speed})=>{
-    points.rotation.y+=delta*speed;
-    points.material.opacity=.72+.13*Math.sin(elapsed*1.6);
-    points.material.opacity*=1-currentMode*.55;
-  });
+ // Traveling stream sparkles
+ streams.forEach((s,i)=>{
+  s.p.rotation.y+=dt*(.065+i*.018);
+  const t=(elapsed*.115+s.phase/(Math.PI*2))%1;
+  const a=t*Math.PI*2*s.turns+s.phase;
+  const r=2.78+Math.sin(t*15+s.phase)*.2;
+  s.head.position.set(
+   Math.cos(a)*r,
+   .35+t*7.6*s.vertical,
+   Math.sin(a)*r
+  );
+  s.head.scale.setScalar(.8+.25*Math.sin(elapsed*4+i));
+  s.p.material.opacity=.7*(1-currentMode*.25);
+ });
 
-  // Orbiting colored light streams
-  streams.forEach((s,index)=>{
-    s.stream.rotation.y+=delta*(.07+index*.025);
-
-    const t=(elapsed*.12+s.phaseOffset/(Math.PI*2))%1;
-    const angle=t*Math.PI*2*([1.45,1.25,1.15][index])+s.phaseOffset;
-    const y=.5+t*7.5;
-    const r=2.85+Math.sin(t*13+s.phaseOffset)*.22;
-
-    s.head.position.set(
-      Math.cos(angle)*r,
-      y*[.95,1.02,.88][index],
-      Math.sin(angle)*r
-    );
-
-    s.head.material.color.setHex(s.colorHex);
-    s.head.scale.setScalar(.8+Math.sin(elapsed*5+index)*.3);
-    s.stream.material.opacity=.72*(1-currentMode*.35);
-  });
-
-  // Falling snow
-  const sp=snowGeometry.attributes.position.array;
-  for(let i=0;i<SNOW_COUNT;i++){
-    const j=i*3;
-    sp[j+1]-=snowSpeed[i]*delta;
-    sp[j]+=Math.sin(elapsed*.6+i)*delta*.1;
-
-    if(sp[j+1]<-3){
-      sp[j+1]=rand(10,14);
-      sp[j]=rand(-13,13);
-      sp[j+2]=rand(-13,13);
-    }
+ // Snowfall
+ const sp=snowGeo.attributes.position.array;
+ for(let i=0;i<SNOW;i++){
+  const j=i*3;
+  sp[j+1]-=snowSpeed[i]*dt;
+  sp[j]+=Math.sin(elapsed*.5+i)*dt*.08;
+  if(sp[j+1]<-3){
+   sp[j+1]=rand(10,14);
+   sp[j]=rand(-13,13);
+   sp[j+2]=rand(-13,13);
   }
-  snowGeometry.attributes.position.needsUpdate=true;
+ }
+ snowGeo.attributes.position.needsUpdate=true;
 
-  // Intro UI fade
-  if(introDone===false && intro>=1){
-    introDone=true;
-    const loading=document.getElementById("loading");
-    loading.style.opacity="0";
-    setTimeout(()=>loading.remove(),1600);
-  }
+ if(elapsed>1.25&&!loadingHidden){
+  loadingHidden=true;
+  const overlay=document.getElementById("loading");
+  overlay.style.opacity=0;
+  setTimeout(()=>overlay.remove(),1500);
+ }
 
-  controls.update();
-  renderer.render(scene,camera);
+ controls.update();
+ composer.render();
 }
 animate();
 
-/* =========================
-   RESIZE
-========================= */
+/* ============ RESIZE ============ */
 window.addEventListener("resize",()=>{
-  camera.aspect=innerWidth/innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);
-
-  const ratio=Math.min(devicePixelRatio,2);
-  renderer.setPixelRatio(ratio);
-  particleMaterial.uniforms.uPixelRatio.value=ratio;
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+ composer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ pm.uniforms.uPixelRatio.value=Math.min(devicePixelRatio,2);
 });
 </script>
 </body>
