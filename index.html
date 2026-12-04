@@ -103,16 +103,230 @@ canvas{display:block}
   white-space:nowrap;pointer-events:none;
 }
 
-#loading{
-  position:fixed;inset:0;
-  display:flex;align-items:center;justify-content:center;
-  color:#d9baff;font-size:12px;
-  letter-spacing:5px;z-index:20;
-  background:#03020a;transition:opacity 1.5s;
+/* =========================
+   GIFT BOX INTRO
+========================= */
+
+#giftIntro{
+  position:fixed;
+  inset:0;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:
+    radial-gradient(ellipse at 50% 48%,
+      rgba(74,35,105,.28) 0%,
+      rgba(22,10,39,.4) 38%,
+      rgba(3,2,10,.98) 100%);
+  opacity:1;
+  transition:opacity 1.5s ease,visibility 1.5s ease;
 }
-#cameraVideo{
-  position:fixed;width:1px;height:1px;
-  opacity:0;pointer-events:none;
+
+#giftIntro.opening{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.gift-scene{
+  position:relative;
+  width:220px;
+  height:260px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  animation:giftFloat 3s ease-in-out infinite;
+  filter:drop-shadow(0 0 28px rgba(205,130,255,.22));
+}
+
+@keyframes giftFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-11px)}
+}
+
+.gift-glow{
+  position:absolute;
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    rgba(211,145,255,.2) 0%,
+    rgba(148,91,214,.09) 42%,
+    transparent 72%
+  );
+  animation:giftGlow 3s ease-in-out infinite;
+}
+
+@keyframes giftGlow{
+  0%,100%{transform:scale(.9);opacity:.65}
+  50%{transform:scale(1.16);opacity:1}
+}
+
+.gift-box{
+  position:absolute;
+  width:150px;
+  height:112px;
+  top:105px;
+  left:35px;
+  background:linear-gradient(135deg,#a92f76,#6d205e 65%,#421746);
+  border:1px solid rgba(255,218,255,.5);
+  border-radius:5px 5px 9px 9px;
+  box-shadow:
+    inset 0 0 18px rgba(255,183,255,.18),
+    0 15px 35px rgba(0,0,0,.42),
+    0 0 24px rgba(208,112,255,.2);
+}
+
+.gift-box:before{
+  content:"";
+  position:absolute;
+  left:59px;
+  top:0;
+  width:28px;
+  height:100%;
+  background:linear-gradient(90deg,#f4d49b,#fff0c7,#d9a65c);
+  box-shadow:0 0 12px rgba(255,222,166,.25);
+}
+
+.gift-box:after{
+  content:"";
+  position:absolute;
+  left:0;
+  top:43px;
+  width:100%;
+  height:24px;
+  background:linear-gradient(180deg,#f4d49b,#fff0c7,#d9a65c);
+  box-shadow:0 0 12px rgba(255,222,166,.2);
+}
+
+.gift-lid{
+  position:absolute;
+  z-index:3;
+  width:168px;
+  height:35px;
+  top:91px;
+  left:26px;
+  border-radius:6px;
+  background:linear-gradient(135deg,#d64b91,#9c286f 65%,#681e5e);
+  border:1px solid rgba(255,224,255,.65);
+  box-shadow:
+    inset 0 3px 9px rgba(255,255,255,.16),
+    0 5px 15px rgba(0,0,0,.35);
+  transform-origin:10% 90%;
+  transition:transform 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.gift-lid:before{
+  content:"";
+  position:absolute;
+  left:69px;
+  top:0;
+  width:28px;
+  height:100%;
+  background:linear-gradient(90deg,#f4d49b,#fff0c7,#d9a65c);
+}
+
+.gift-bow{
+  position:absolute;
+  z-index:5;
+  width:70px;
+  height:42px;
+  top:54px;
+  left:75px;
+  transition:transform .8s ease,opacity .6s ease;
+}
+
+.gift-bow:before,
+.gift-bow:after{
+  content:"";
+  position:absolute;
+  width:34px;
+  height:27px;
+  border:6px solid #f7d89f;
+  border-radius:50% 50% 10% 50%;
+  box-shadow:0 0 12px rgba(255,218,156,.3);
+}
+
+.gift-bow:before{
+  left:0;
+  transform:rotate(25deg);
+}
+
+.gift-bow:after{
+  right:0;
+  transform:scaleX(-1) rotate(25deg);
+}
+
+.gift-bow span{
+  position:absolute;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff1c8,#d69b52);
+  left:27px;
+  top:15px;
+  z-index:2;
+}
+
+.gift-sparkle{
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#fff1d8;
+  box-shadow:0 0 12px 4px rgba(255,218,255,.65);
+  animation:sparkle 2s ease-in-out infinite;
+}
+
+.gift-sparkle:nth-child(1){top:55px;left:24px}
+.gift-sparkle:nth-child(2){top:95px;right:17px;animation-delay:.5s}
+.gift-sparkle:nth-child(3){bottom:34px;left:12px;animation-delay:1s}
+.gift-sparkle:nth-child(4){bottom:48px;right:22px;animation-delay:1.4s}
+
+@keyframes sparkle{
+  0%,100%{transform:scale(.4);opacity:.25}
+  50%{transform:scale(1.3);opacity:1}
+}
+
+.gift-instruction{
+  position:absolute;
+  top:215px;
+  left:0;
+  width:100%;
+  text-align:center;
+  color:rgba(245,222,255,.88);
+  font-family:Georgia,serif;
+  font-size:13px;
+  letter-spacing:4px;
+  text-shadow:0 0 16px rgba(218,157,255,.6);
+  animation:instructionPulse 2s ease-in-out infinite;
+}
+
+@keyframes instructionPulse{
+  0%,100%{opacity:.55}
+  50%{opacity:1}
+}
+
+/* 点击时礼盒打开 */
+#giftIntro.opening .gift-lid{
+  transform:translate(-12px,-58px) rotate(-28deg);
+}
+#giftIntro.opening .gift-bow{
+  transform:translateY(-48px) rotate(-20deg);
+  opacity:0;
+}
+#giftIntro.opening .gift-box{
+  transform:scale(.9);
+  opacity:0;
+  transition:transform .8s ease,opacity .8s ease;
+}
+#giftIntro.opening .gift-instruction{
+  opacity:0;
+  transition:opacity .3s;
 }
 
 @media(max-width:600px){
@@ -122,13 +336,30 @@ canvas{display:block}
   #ui{bottom:17px;gap:6px}
   #ui button{padding:10px 13px;font-size:9px}
   #cameraStatus{bottom:72px;font-size:8px}
+  .gift-scene{transform:scale(.88)}
 }
 </style>
 </head>
 
 <body>
 
-<div id="loading">AWAKENING THE COSMOS</div>
+<!-- 开场礼物盒 -->
+<div id="giftIntro">
+  <div class="gift-scene" id="giftButton">
+    <div class="gift-glow"></div>
+    <div class="gift-sparkle"></div>
+    <div class="gift-sparkle"></div>
+    <div class="gift-sparkle"></div>
+    <div class="gift-sparkle"></div>
+
+    <div class="gift-box"></div>
+    <div class="gift-lid"></div>
+    <div class="gift-bow"><span></span></div>
+
+    <div class="gift-instruction">CLICK TO OPEN</div>
+  </div>
+</div>
+
 <div id="hint">A LITTLE UNIVERSE OF CHRISTMAS</div>
 <div id="christmasTitle">Merry Christmas</div>
 <div id="themeName">ROSE NEBULA</div>
@@ -389,8 +620,6 @@ for(let i=0;i<COUNT;i++){
   size[i]=rand(1.5,4.3);
   phase[i]=Math.random()*Math.PI*2;
 
-  // 记录每颗粒子的真实高度
-  // 让树底部的粒子先出现，顶部的粒子最后出现
   revealOrder[i]=t;
 }
 
@@ -405,7 +634,6 @@ geometry.setAttribute("aRevealOrder",new THREE.BufferAttribute(revealOrder,1));
 
 /* =========================
    PARTICLE GROWTH SHADER
-   自下而上逐层生长
 ========================= */
 
 const vertexShader=`
@@ -427,26 +655,18 @@ varying float vAlpha;
 
 void main(){
 
-  // 每颗粒子根据自己的高度决定出现时间
-  // 底部先出现，顶部最后出现
   float growth=smoothstep(
     aRevealOrder*.82,
     aRevealOrder*.82+.18,
     uReveal
   );
 
-  // 粒子从外围向自己的树形位置聚集
   vec3 introPos=mix(aStart,position,growth);
-
-  // TREE / NEBULA 模式切换
   vec3 p=mix(introPos,aNebula,uMode);
 
-  // 粒子显现程度跟随自身生长进度
   float localReveal=growth;
-
   float t=uTime;
 
-  // 柔和呼吸和漂浮
   float breathe=sin(t*.8+aPhase)*.035;
   float drift=sin(t*.55+aPhase*2.)*.018;
 
@@ -454,7 +674,6 @@ void main(){
   p.y+=cos(t*.7+aPhase)*.025;
   p.z+=sin(t*.6+aPhase*1.7)*.025;
 
-  // 手势粒子扩散
   vec3 direction=normalize(p-vec3(0.,3.3,0.));
   p+=direction*uSpread*(1.5+length(p)*.65);
 
@@ -1057,17 +1276,44 @@ cameraBtn.addEventListener("click",()=>{
 });
 
 /* =========================
-   ANIMATION
+   GIFT BOX CLICK TO START
 ========================= */
 
 const clock=new THREE.Clock();
-let loadingRemoved=false;
+
+let introStarted=false;
+let introStartTime=0;
+
+const giftIntro=document.getElementById("giftIntro");
+const giftButton=document.getElementById("giftButton");
+
+giftButton.addEventListener("click",()=>{
+  if(introStarted)return;
+
+  introStarted=true;
+  introStartTime=clock.elapsedTime;
+
+  giftIntro.classList.add("opening");
+
+  // 礼盒打开后淡出
+  setTimeout(()=>{
+    giftIntro.remove();
+  },1600);
+});
+
+/* =========================
+   ANIMATION
+========================= */
 
 function animate(){
   requestAnimationFrame(animate);
 
   const delta=Math.min(clock.getDelta(),.04);
-  const elapsed=clock.elapsedTime;
+
+  // 只有点击礼物盒后才开始计算出场动画时间
+  const elapsed=introStarted
+    ?Math.max(0,clock.elapsedTime-introStartTime)
+    :0;
 
   // 粒子颜色平滑渐变
   const colorSpeed=Math.min(delta*2.2,1);
@@ -1080,11 +1326,13 @@ function animate(){
   geometry.attributes.aColor.needsUpdate=true;
 
   // =================================
-  // 自下而上的圣诞树生长动画
-  // 约 1.5 秒开始，10.5 秒完成
+  // 点击礼物盒后，圣诞树从底部向顶部生长
+  // 约 9 秒完成
   // =================================
 
-  const reveal=smoothstep(1.5,10.5,elapsed);
+  const reveal=introStarted
+    ?smoothstep(0,9,elapsed)
+    :0;
 
   particleMaterial.uniforms.uTime.value=elapsed;
   particleMaterial.uniforms.uReveal.value=reveal;
@@ -1113,13 +1361,15 @@ function animate(){
   }
 
   // 文字出现
-  if(elapsed>8){
+  if(introStarted&&elapsed>7.5){
     document.getElementById("christmasTitle")
       .classList.add("show");
   }
 
-  // 星星最后亮起
-  const starReveal=smoothstep(9.5,12,elapsed);
+  // 星星在树基本完成后最后亮起
+  const starReveal=introStarted
+    ?smoothstep(8.5,10.5,elapsed)
+    :0;
 
   star.material.opacity=starReveal;
 
@@ -1220,7 +1470,8 @@ function animate(){
     const age=f.age;
     const fade=Math.max(0,1-age/f.duration);
 
-    f.points.material.opacity=fade*.9;
+    f.points.material.opacity=
+      introStarted?fade*.9:0;
 
     for(let i=0;i<FIREWORK_COUNT;i++){
       const j=i*3;
@@ -1237,16 +1488,6 @@ function animate(){
 
     f.points.geometry.attributes.position.needsUpdate=true;
   });
-
-  // Loading
-  if(!loadingRemoved&&elapsed>12){
-    loadingRemoved=true;
-
-    const loading=document.getElementById("loading");
-    loading.style.opacity="0";
-
-    setTimeout(()=>loading.remove(),1600);
-  }
 
   controls.update();
   renderer.render(scene,camera);
