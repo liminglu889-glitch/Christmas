@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -8,18 +7,49 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 html,body{
-  width:100%;height:100%;overflow:hidden;
-  background:#03020a;font-family:Arial,sans-serif;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#03020a;
+  font-family:Arial,sans-serif;
 }
-canvas{display:block}
+
+/* 固定 Three.js 画布，防止摄像头启动后页面偏移 */
+canvas{
+  display:block;
+  position:fixed;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+
+/* 摄像头视频保留实际尺寸，但移出屏幕，不显示在页面中 */
+#cameraVideo{
+  position:fixed;
+  width:1px;
+  height:1px;
+  left:-10px;
+  top:-10px;
+  opacity:0;
+  pointer-events:none;
+  z-index:-1;
+}
 
 #hint{
-  position:fixed;top:25px;left:50%;
+  position:fixed;
+  top:25px;
+  left:50%;
   transform:translateX(-50%);
   color:rgba(235,215,255,.62);
-  font-size:10px;letter-spacing:4px;
-  z-index:5;pointer-events:none;white-space:nowrap;
+  font-size:10px;
+  letter-spacing:4px;
+  z-index:5;
+  pointer-events:none;
+  white-space:nowrap;
 }
 
 #christmasTitle{
@@ -53,42 +83,62 @@ canvas{display:block}
   transition:opacity 3s;
   pointer-events:none;
 }
+
 #christmasTitle.show{opacity:1}
 
 @keyframes titleShimmer{
   to{background-position:250% center}
 }
+
 @keyframes titleFloat{
   0%,100%{margin-top:0}
   50%{margin-top:-9px}
 }
 
 #themeName{
-  position:fixed;top:21%;left:50%;
+  position:fixed;
+  top:21%;
+  left:50%;
   transform:translateX(-50%);
   color:rgba(238,226,255,.68);
-  font-size:10px;letter-spacing:4px;
-  z-index:6;pointer-events:none;
-  opacity:0;transition:opacity 1s;
+  font-size:10px;
+  letter-spacing:4px;
+  z-index:6;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1s;
   white-space:nowrap;
 }
+
 #themeName.show{opacity:1}
 
 #ui{
-  position:fixed;left:50%;bottom:29px;
+  position:fixed;
+  left:50%;
+  bottom:29px;
   transform:translateX(-50%);
-  display:flex;gap:10px;z-index:10;
-  flex-wrap:wrap;justify-content:center;
-  width:max-content;max-width:96%;
+  display:flex;
+  gap:10px;
+  z-index:10;
+  flex-wrap:wrap;
+  justify-content:center;
+  width:max-content;
+  max-width:96%;
 }
+
 #ui button{
-  padding:11px 21px;border-radius:30px;
+  padding:11px 21px;
+  border-radius:30px;
   border:1px solid rgba(225,185,255,.45);
   background:rgba(25,12,43,.72);
   backdrop-filter:blur(12px);
-  color:#f4dfff;letter-spacing:2px;
-  font-size:11px;cursor:pointer;transition:.3s;
+  color:#f4dfff;
+  letter-spacing:2px;
+  font-size:11px;
+  cursor:pointer;
+  transition:.3s;
 }
+
 #ui button:hover,#ui button.active{
   background:rgba(190,125,255,.27);
   box-shadow:0 0 25px rgba(205,140,255,.4);
@@ -96,15 +146,20 @@ canvas{display:block}
 }
 
 #cameraStatus{
-  position:fixed;bottom:83px;left:50%;
+  position:fixed;
+  bottom:83px;
+  left:50%;
   transform:translateX(-50%);
-  z-index:10;font-size:10px;
-  letter-spacing:2px;color:rgba(224,199,255,.8);
-  white-space:nowrap;pointer-events:none;
+  z-index:10;
+  font-size:10px;
+  letter-spacing:2px;
+  color:rgba(224,199,255,.8);
+  white-space:nowrap;
+  pointer-events:none;
 }
 
 /* =========================
-   GIFT BOX INTRO
+   CHRISTMAS GIFT INTRO
 ========================= */
 
 #giftIntro{
@@ -117,8 +172,8 @@ canvas{display:block}
   flex-direction:column;
   background:
     radial-gradient(ellipse at 50% 48%,
-      rgba(74,35,105,.28) 0%,
-      rgba(22,10,39,.4) 38%,
+      rgba(42,78,57,.30) 0%,
+      rgba(65,19,34,.28) 35%,
       rgba(3,2,10,.98) 100%);
   opacity:1;
   transition:opacity 1.5s ease,visibility 1.5s ease;
@@ -132,30 +187,30 @@ canvas{display:block}
 
 .gift-scene{
   position:relative;
-  width:220px;
-  height:260px;
+  width:300px;
+  height:350px;
   display:flex;
   align-items:center;
   justify-content:center;
   cursor:pointer;
   animation:giftFloat 3s ease-in-out infinite;
-  filter:drop-shadow(0 0 28px rgba(205,130,255,.22));
+  filter:drop-shadow(0 0 30px rgba(255,90,105,.18));
 }
 
 @keyframes giftFloat{
   0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-11px)}
+  50%{transform:translateY(-12px)}
 }
 
 .gift-glow{
   position:absolute;
-  width:240px;
-  height:240px;
+  width:320px;
+  height:320px;
   border-radius:50%;
   background:radial-gradient(
     circle,
-    rgba(211,145,255,.2) 0%,
-    rgba(148,91,214,.09) 42%,
+    rgba(255,105,125,.19) 0%,
+    rgba(49,145,92,.12) 40%,
     transparent 72%
   );
   animation:giftGlow 3s ease-in-out infinite;
@@ -163,80 +218,119 @@ canvas{display:block}
 
 @keyframes giftGlow{
   0%,100%{transform:scale(.9);opacity:.65}
-  50%{transform:scale(1.16);opacity:1}
+  50%{transform:scale(1.15);opacity:1}
 }
 
+/* 礼盒主体：经典圣诞红 */
 .gift-box{
   position:absolute;
-  width:150px;
-  height:112px;
-  top:105px;
-  left:35px;
-  background:linear-gradient(135deg,#a92f76,#6d205e 65%,#421746);
-  border:1px solid rgba(255,218,255,.5);
-  border-radius:5px 5px 9px 9px;
+  width:190px;
+  height:145px;
+  top:130px;
+  left:55px;
+  border-radius:5px 5px 10px 10px;
+  background:
+    linear-gradient(110deg,
+      #a90e29 0%,
+      #d51e37 25%,
+      #bd102c 55%,
+      #790d24 100%);
+  border:1px solid rgba(255,218,180,.65);
   box-shadow:
-    inset 0 0 18px rgba(255,183,255,.18),
-    0 15px 35px rgba(0,0,0,.42),
-    0 0 24px rgba(208,112,255,.2);
+    inset 0 0 22px rgba(255,180,150,.15),
+    inset -12px 0 20px rgba(50,0,12,.18),
+    0 18px 38px rgba(0,0,0,.5),
+    0 0 28px rgba(255,65,90,.22);
+  transition:transform .8s ease,opacity .8s ease;
 }
 
+/* 绿色竖向丝带 */
 .gift-box:before{
   content:"";
   position:absolute;
-  left:59px;
+  left:78px;
   top:0;
-  width:28px;
+  width:34px;
   height:100%;
-  background:linear-gradient(90deg,#f4d49b,#fff0c7,#d9a65c);
-  box-shadow:0 0 12px rgba(255,222,166,.25);
+  background:linear-gradient(
+    90deg,
+    #0c633d,
+    #36a66b 35%,
+    #b1e5a9 50%,
+    #238653 70%,
+    #0b5437
+  );
+  box-shadow:0 0 13px rgba(120,255,170,.2);
 }
 
+/* 绿色横向丝带 */
 .gift-box:after{
   content:"";
   position:absolute;
   left:0;
-  top:43px;
+  top:57px;
   width:100%;
-  height:24px;
-  background:linear-gradient(180deg,#f4d49b,#fff0c7,#d9a65c);
-  box-shadow:0 0 12px rgba(255,222,166,.2);
+  height:30px;
+  background:linear-gradient(
+    180deg,
+    #0b5b39,
+    #36a66b 35%,
+    #b1e5a9 50%,
+    #238653 75%,
+    #0b5437
+  );
+  box-shadow:0 0 13px rgba(120,255,170,.2);
 }
 
+/* 礼盒盖 */
 .gift-lid{
   position:absolute;
   z-index:3;
-  width:168px;
-  height:35px;
-  top:91px;
-  left:26px;
+  width:210px;
+  height:43px;
+  top:115px;
+  left:45px;
   border-radius:6px;
-  background:linear-gradient(135deg,#d64b91,#9c286f 65%,#681e5e);
-  border:1px solid rgba(255,224,255,.65);
+  background:linear-gradient(
+    135deg,
+    #ed344b 0%,
+    #c51432 48%,
+    #870d28 100%
+  );
+  border:1px solid rgba(255,225,190,.75);
   box-shadow:
-    inset 0 3px 9px rgba(255,255,255,.16),
-    0 5px 15px rgba(0,0,0,.35);
+    inset 0 3px 9px rgba(255,255,255,.2),
+    0 7px 18px rgba(0,0,0,.38);
   transform-origin:10% 90%;
   transition:transform 1s cubic-bezier(.2,.8,.2,1);
 }
 
+/* 盖子上的绿色丝带 */
 .gift-lid:before{
   content:"";
   position:absolute;
-  left:69px;
+  left:87px;
   top:0;
-  width:28px;
+  width:34px;
   height:100%;
-  background:linear-gradient(90deg,#f4d49b,#fff0c7,#d9a65c);
+  background:linear-gradient(
+    90deg,
+    #0c633d,
+    #36a66b 35%,
+    #b1e5a9 50%,
+    #238653 70%,
+    #0b5437
+  );
 }
 
+/* 绿色蝴蝶结 */
 .gift-bow{
   position:absolute;
   z-index:5;
-  width:70px;
-  height:42px;
-  top:54px;
-  left:75px;
+  width:100px;
+  height:62px;
+  top:65px;
+  left:100px;
   transition:transform .8s ease,opacity .6s ease;
 }
 
@@ -244,11 +338,18 @@ canvas{display:block}
 .gift-bow:after{
   content:"";
   position:absolute;
-  width:34px;
-  height:27px;
-  border:6px solid #f7d89f;
-  border-radius:50% 50% 10% 50%;
-  box-shadow:0 0 12px rgba(255,218,156,.3);
+  width:48px;
+  height:38px;
+  border:8px solid #27965c;
+  border-radius:50% 50% 12% 50%;
+  box-shadow:
+    0 0 12px rgba(100,255,160,.25),
+    inset 0 0 8px rgba(0,0,0,.2);
+  background:linear-gradient(
+    135deg,
+    rgba(115,220,140,.35),
+    rgba(15,95,55,.15)
+  );
 }
 
 .gift-bow:before{
@@ -263,29 +364,54 @@ canvas{display:block}
 
 .gift-bow span{
   position:absolute;
-  width:15px;
-  height:15px;
+  width:20px;
+  height:20px;
   border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff1c8,#d69b52);
-  left:27px;
-  top:15px;
+  background:radial-gradient(
+    circle at 35% 30%,
+    #fff2c6,
+    #e7b85e 55%,
+    #a66b25
+  );
+  left:40px;
+  top:21px;
   z-index:2;
+  box-shadow:0 0 12px rgba(255,219,145,.6);
 }
 
+/* 礼盒周围的星光 */
 .gift-sparkle{
   position:absolute;
   width:7px;
   height:7px;
   border-radius:50%;
   background:#fff1d8;
-  box-shadow:0 0 12px 4px rgba(255,218,255,.65);
+  box-shadow:0 0 12px 4px rgba(255,218,180,.65);
   animation:sparkle 2s ease-in-out infinite;
 }
 
-.gift-sparkle:nth-child(1){top:55px;left:24px}
-.gift-sparkle:nth-child(2){top:95px;right:17px;animation-delay:.5s}
-.gift-sparkle:nth-child(3){bottom:34px;left:12px;animation-delay:1s}
-.gift-sparkle:nth-child(4){bottom:48px;right:22px;animation-delay:1.4s}
+.gift-sparkle:nth-child(1){
+  top:75px;
+  left:35px;
+}
+
+.gift-sparkle:nth-child(2){
+  top:125px;
+  right:25px;
+  animation-delay:.5s;
+}
+
+.gift-sparkle:nth-child(3){
+  bottom:65px;
+  left:28px;
+  animation-delay:1s;
+}
+
+.gift-sparkle:nth-child(4){
+  bottom:78px;
+  right:32px;
+  animation-delay:1.4s;
+}
 
 @keyframes sparkle{
   0%,100%{transform:scale(.4);opacity:.25}
@@ -294,15 +420,15 @@ canvas{display:block}
 
 .gift-instruction{
   position:absolute;
-  top:215px;
+  top:300px;
   left:0;
   width:100%;
   text-align:center;
-  color:rgba(245,222,255,.88);
+  color:rgba(255,238,220,.92);
   font-family:Georgia,serif;
   font-size:13px;
   letter-spacing:4px;
-  text-shadow:0 0 16px rgba(218,157,255,.6);
+  text-shadow:0 0 16px rgba(255,175,135,.6);
   animation:instructionPulse 2s ease-in-out infinite;
 }
 
@@ -313,30 +439,59 @@ canvas{display:block}
 
 /* 点击时礼盒打开 */
 #giftIntro.opening .gift-lid{
-  transform:translate(-12px,-58px) rotate(-28deg);
+  transform:translate(-12px,-65px) rotate(-28deg);
 }
+
 #giftIntro.opening .gift-bow{
-  transform:translateY(-48px) rotate(-20deg);
+  transform:translateY(-55px) rotate(-20deg);
   opacity:0;
 }
+
 #giftIntro.opening .gift-box{
   transform:scale(.9);
   opacity:0;
-  transition:transform .8s ease,opacity .8s ease;
 }
+
 #giftIntro.opening .gift-instruction{
   opacity:0;
   transition:opacity .3s;
 }
 
+/* 手机端 */
 @media(max-width:600px){
-  #hint{font-size:8px;letter-spacing:2px}
-  #christmasTitle{top:12%;letter-spacing:2px}
-  #themeName{top:21%;font-size:9px}
-  #ui{bottom:17px;gap:6px}
-  #ui button{padding:10px 13px;font-size:9px}
-  #cameraStatus{bottom:72px;font-size:8px}
-  .gift-scene{transform:scale(.88)}
+  #hint{
+    font-size:8px;
+    letter-spacing:2px;
+  }
+
+  #christmasTitle{
+    top:12%;
+    letter-spacing:2px;
+  }
+
+  #themeName{
+    top:21%;
+    font-size:9px;
+  }
+
+  #ui{
+    bottom:17px;
+    gap:6px;
+  }
+
+  #ui button{
+    padding:10px 13px;
+    font-size:9px;
+  }
+
+  #cameraStatus{
+    bottom:72px;
+    font-size:8px;
+  }
+
+  .gift-scene{
+    transform:scale(.82);
+  }
 }
 </style>
 </head>
@@ -406,12 +561,22 @@ const renderer=new THREE.WebGLRenderer({
   antialias:true,
   powerPreference:"high-performance"
 });
+
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.35;
+
 document.body.appendChild(renderer.domElement);
+
+/* 固定画布，摄像头开启后不再影响页面布局 */
+renderer.domElement.style.position="fixed";
+renderer.domElement.style.left="0";
+renderer.domElement.style.top="0";
+renderer.domElement.style.width="100vw";
+renderer.domElement.style.height="100vh";
+renderer.domElement.style.zIndex="0";
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
@@ -766,6 +931,7 @@ for(let i=0;i<10;i++){
   if(i===0)starShape.moveTo(x,y);
   else starShape.lineTo(x,y);
 }
+
 starShape.closePath();
 
 const star=new THREE.Mesh(
@@ -777,11 +943,13 @@ const star=new THREE.Mesh(
     opacity:0
   })
 );
+
 star.position.set(0,TREE_HEIGHT+.48,0);
 treeGroup.add(star);
 
 const glowCanvas=document.createElement("canvas");
 glowCanvas.width=glowCanvas.height=256;
+
 const ctx=glowCanvas.getContext("2d");
 const grad=ctx.createRadialGradient(128,128,3,128,128,128);
 
@@ -806,6 +974,7 @@ const starGlowSprite=new THREE.Sprite(
     depthWrite:false
   })
 );
+
 starGlowSprite.position.copy(star.position);
 starGlowSprite.scale.set(3.4,3.4,1);
 treeGroup.add(starGlowSprite);
@@ -820,6 +989,7 @@ const ray1=new THREE.Mesh(
     depthWrite:false
   })
 );
+
 ray1.position.copy(star.position);
 treeGroup.add(ray1);
 
@@ -827,6 +997,7 @@ const ray2=new THREE.Mesh(
   new THREE.PlaneGeometry(.055,1.15),
   ray1.material.clone()
 );
+
 ray2.position.copy(star.position);
 ray2.rotation.z=Math.PI/2;
 treeGroup.add(ray2);
@@ -855,8 +1026,10 @@ function createRing(radius,count,colorHex,speed,y){
   g.setAttribute("position",new THREE.BufferAttribute(arr,3));
 
   const m=new THREE.PointsMaterial({
-    color:colorHex,size:.055,
-    transparent:true,opacity:0,
+    color:colorHex,
+    size:.055,
+    transparent:true,
+    opacity:0,
     blending:THREE.AdditiveBlending,
     depthWrite:false
   });
@@ -897,8 +1070,10 @@ function createStream(colorHex,phaseOffset,verticalScale,turns){
   g.setAttribute("position",new THREE.BufferAttribute(curvePositions,3));
 
   const m=new THREE.PointsMaterial({
-    color:colorHex,size:.045,
-    transparent:true,opacity:0,
+    color:colorHex,
+    size:.045,
+    transparent:true,
+    opacity:0,
     blending:THREE.AdditiveBlending,
     depthWrite:false
   });
@@ -911,10 +1086,12 @@ function createStream(colorHex,phaseOffset,verticalScale,turns){
     new THREE.SphereGeometry(.075,8,8),
     new THREE.MeshBasicMaterial({
       color:colorHex,
-      transparent:true,opacity:0,
+      transparent:true,
+      opacity:0,
       blending:THREE.AdditiveBlending
     })
   );
+
   treeGroup.add(head);
 
   return {stream,head,phaseOffset,colorHex};
@@ -948,12 +1125,15 @@ snowGeometry.setAttribute(
 const snow=new THREE.Points(
   snowGeometry,
   new THREE.PointsMaterial({
-    color:0xe9e0ff,size:.045,
-    transparent:true,opacity:.7,
+    color:0xe9e0ff,
+    size:.045,
+    transparent:true,
+    opacity:.7,
     blending:THREE.AdditiveBlending,
     depthWrite:false
   })
 );
+
 scene.add(snow);
 
 /* =========================
@@ -974,11 +1154,14 @@ bgGeo.setAttribute(
 const bgStars=new THREE.Points(
   bgGeo,
   new THREE.PointsMaterial({
-    color:0x9e8acb,size:.028,
-    transparent:true,opacity:.6,
+    color:0x9e8acb,
+    size:.028,
+    transparent:true,
+    opacity:.6,
     depthWrite:false
   })
 );
+
 scene.add(bgStars);
 
 /* =========================
@@ -1010,7 +1193,8 @@ for(let f=0;f<5;f++){
   const material=new THREE.PointsMaterial({
     color:palettes[0].firework[f%4],
     size:.085,
-    transparent:true,opacity:0,
+    transparent:true,
+    opacity:0,
     blending:THREE.AdditiveBlending,
     depthWrite:false
   });
@@ -1019,7 +1203,9 @@ for(let f=0;f<5;f++){
   scene.add(points);
 
   fireworks.push({
-    points,positions,velocities,
+    points,
+    positions,
+    velocities,
     age:rand(0,5),
     duration:rand(2.2,3.4),
     origin:new THREE.Vector3(
@@ -1035,10 +1221,17 @@ function launchFirework(){
 
   f.age=0;
   f.duration=rand(2.2,3.4);
-  f.origin.set(rand(-7,7),rand(5,11),rand(-5,4));
+
+  f.origin.set(
+    rand(-7,7),
+    rand(5,11),
+    rand(-5,4)
+  );
+
   f.color=palettes[currentPalette].firework[
     Math.floor(Math.random()*4)
   ];
+
   f.points.material.color.setHex(f.color);
 }
 
@@ -1234,11 +1427,13 @@ async function detectHands(){
 
   if(video.readyState>=2&&!handBusy){
     handBusy=true;
+
     try{
       await hands.send({image:video});
     }catch(error){
       console.warn(error);
     }
+
     handBusy=false;
   }
 
@@ -1295,7 +1490,6 @@ giftButton.addEventListener("click",()=>{
 
   giftIntro.classList.add("opening");
 
-  // 礼盒打开后淡出
   setTimeout(()=>{
     giftIntro.remove();
   },1600);
@@ -1310,12 +1504,11 @@ function animate(){
 
   const delta=Math.min(clock.getDelta(),.04);
 
-  // 只有点击礼物盒后才开始计算出场动画时间
   const elapsed=introStarted
     ?Math.max(0,clock.elapsedTime-introStartTime)
     :0;
 
-  // 粒子颜色平滑渐变
+  /* 粒子颜色平滑渐变 */
   const colorSpeed=Math.min(delta*2.2,1);
 
   for(let i=0;i<colorArray.length;i++){
@@ -1325,11 +1518,7 @@ function animate(){
 
   geometry.attributes.aColor.needsUpdate=true;
 
-  // =================================
-  // 点击礼物盒后，圣诞树从底部向顶部生长
-  // 约 9 秒完成
-  // =================================
-
+  /* 圣诞树从底部向顶部生长 */
   const reveal=introStarted
     ?smoothstep(0,9,elapsed)
     :0;
@@ -1337,19 +1526,19 @@ function animate(){
   particleMaterial.uniforms.uTime.value=elapsed;
   particleMaterial.uniforms.uReveal.value=reveal;
 
-  // 模式切换
+  /* 模式切换 */
   currentMode+=(targetMode-currentMode)*
                Math.min(delta*1.6,1);
 
   particleMaterial.uniforms.uMode.value=currentMode;
 
-  // 手势扩散
+  /* 手势扩散 */
   currentSpread+=(targetSpread-currentSpread)*
                  Math.min(delta*3.5,1);
 
   particleMaterial.uniforms.uSpread.value=currentSpread;
 
-  // 树的旋转
+  /* 树的旋转 */
   handRotation+=(targetHandRotation-handRotation)*
                 Math.min(delta*3,1);
 
@@ -1360,13 +1549,13 @@ function animate(){
       (handRotation-treeGroup.rotation.y)*delta*1.4;
   }
 
-  // 文字出现
+  /* 文字出现 */
   if(introStarted&&elapsed>7.5){
     document.getElementById("christmasTitle")
       .classList.add("show");
   }
 
-  // 星星在树基本完成后最后亮起
+  /* 星星在树基本完成后最后亮起 */
   const starReveal=introStarted
     ?smoothstep(8.5,10.5,elapsed)
     :0;
@@ -1393,7 +1582,7 @@ function animate(){
   ray1.scale.y=1.1+Math.sin(elapsed*3)*.35;
   ray2.scale.y=1.0+Math.sin(elapsed*2.5+1)*.3;
 
-  // 光环
+  /* 光环 */
   rings.forEach(({points,speed})=>{
     points.rotation.y+=delta*speed;
     points.material.opacity=
@@ -1401,7 +1590,7 @@ function animate(){
       starReveal*(1-currentMode*.55);
   });
 
-  // 光流
+  /* 光流 */
   streams.forEach((s,index)=>{
     s.stream.rotation.y+=delta*(.07+index*.025);
 
@@ -1430,7 +1619,7 @@ function animate(){
     s.head.material.opacity=starReveal;
   });
 
-  // 雪花
+  /* 雪花 */
   const sp=snowGeometry.attributes.position.array;
 
   for(let i=0;i<SNOW_COUNT;i++){
@@ -1448,7 +1637,7 @@ function animate(){
 
   snowGeometry.attributes.position.needsUpdate=true;
 
-  // 烟花
+  /* 烟花 */
   fireworks.forEach(f=>{
     f.age+=delta;
 
