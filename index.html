@@ -4,38 +4,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Dreamy Particle Christmas Universe</title>
+<title>Dreamy Cinematic Christmas</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-
 html,body{
   width:100%;height:100%;overflow:hidden;
-  background:#03020a;
-  font-family:Arial,sans-serif;
+  background:#03020a;font-family:Arial,sans-serif;
 }
-
 canvas{display:block}
 
 #hint{
-  position:fixed;top:26px;left:50%;
+  position:fixed;top:25px;left:50%;
   transform:translateX(-50%);
-  color:rgba(235,215,255,.65);
-  font-size:11px;letter-spacing:4px;
-  z-index:5;pointer-events:none;
-  white-space:nowrap;
+  color:rgba(235,215,255,.62);
+  font-size:10px;letter-spacing:4px;
+  z-index:5;pointer-events:none;white-space:nowrap;
 }
 
 #christmasTitle{
-  position:fixed;
-  top:11%;left:50%;
+  position:fixed;top:10%;left:50%;
   transform:translateX(-50%);
-  z-index:6;
-  white-space:nowrap;
+  z-index:6;white-space:nowrap;
   font-family:Georgia,serif;
-  font-size:clamp(25px,4vw,55px);
-  font-weight:bold;
-  letter-spacing:5px;
+  font-size:clamp(26px,4vw,55px);
+  font-weight:bold;letter-spacing:5px;
   background:linear-gradient(
     90deg,#ffb9e9,#e2b8ff,#a9dfff,
     #fff0ff,#ffb9e9
@@ -52,7 +45,6 @@ canvas{display:block}
   transition:opacity 3s;
   pointer-events:none;
 }
-
 #christmasTitle.show{opacity:1}
 
 @keyframes titleShimmer{
@@ -60,74 +52,68 @@ canvas{display:block}
 }
 @keyframes titleFloat{
   0%,100%{margin-top:0}
-  50%{margin-top:-10px}
+  50%{margin-top:-9px}
 }
+
+#themeName{
+  position:fixed;top:21%;left:50%;
+  transform:translateX(-50%);
+  color:rgba(238,226,255,.68);
+  font-size:10px;letter-spacing:4px;
+  z-index:6;pointer-events:none;
+  opacity:0;transition:opacity 1s;
+  white-space:nowrap;
+}
+#themeName.show{opacity:1}
 
 #ui{
-  position:fixed;
-  left:50%;bottom:30px;
+  position:fixed;left:50%;bottom:29px;
   transform:translateX(-50%);
-  display:flex;gap:10px;
-  z-index:10;
-  flex-wrap:wrap;
-  justify-content:center;
-  width:max-content;
-  max-width:95%;
+  display:flex;gap:10px;z-index:10;
+  flex-wrap:wrap;justify-content:center;
+  width:max-content;max-width:96%;
 }
-
 #ui button{
-  padding:11px 23px;
-  border-radius:30px;
-  border:1px solid rgba(225,185,255,.5);
+  padding:11px 21px;border-radius:30px;
+  border:1px solid rgba(225,185,255,.45);
   background:rgba(25,12,43,.72);
   backdrop-filter:blur(12px);
-  color:#f4dfff;
-  letter-spacing:2px;
-  font-size:11px;
-  cursor:pointer;
-  transition:.3s;
+  color:#f4dfff;letter-spacing:2px;
+  font-size:11px;cursor:pointer;transition:.3s;
 }
-
 #ui button:hover,#ui button.active{
-  background:rgba(190,125,255,.28);
+  background:rgba(190,125,255,.27);
   box-shadow:0 0 25px rgba(205,140,255,.4);
   border-color:#e8c5ff;
 }
 
 #cameraStatus{
-  position:fixed;
-  bottom:88px;left:50%;
+  position:fixed;bottom:83px;left:50%;
   transform:translateX(-50%);
-  z-index:10;
-  font-size:11px;
-  letter-spacing:2px;
-  color:rgba(224,199,255,.8);
-  white-space:nowrap;
-  pointer-events:none;
+  z-index:10;font-size:10px;
+  letter-spacing:2px;color:rgba(224,199,255,.8);
+  white-space:nowrap;pointer-events:none;
 }
 
 #loading{
   position:fixed;inset:0;
-  display:flex;align-items:center;
-  justify-content:center;
+  display:flex;align-items:center;justify-content:center;
   color:#d9baff;font-size:12px;
   letter-spacing:5px;z-index:20;
-  background:#03020a;
-  transition:opacity 1.5s;
+  background:#03020a;transition:opacity 1.5s;
 }
-
 #cameraVideo{
-  position:fixed;
-  width:1px;height:1px;
+  position:fixed;width:1px;height:1px;
   opacity:0;pointer-events:none;
 }
 
 @media(max-width:600px){
-  #hint{font-size:9px;letter-spacing:2px}
-  #christmasTitle{top:13%;letter-spacing:2px}
-  #ui{bottom:18px;gap:6px}
-  #ui button{padding:10px 14px;font-size:10px}
-  #cameraStatus{bottom:75px;font-size:9px}
+  #hint{font-size:8px;letter-spacing:2px}
+  #christmasTitle{top:12%;letter-spacing:2px}
+  #themeName{top:21%;font-size:9px}
+  #ui{bottom:17px;gap:6px}
+  #ui button{padding:10px 13px;font-size:9px}
+  #cameraStatus{bottom:72px;font-size:8px}
 }
 </style>
 </head>
@@ -137,9 +123,9 @@ canvas{display:block}
 <div id="loading">AWAKENING THE COSMOS</div>
 <div id="hint">A LITTLE UNIVERSE OF CHRISTMAS</div>
 <div id="christmasTitle">Merry Christmas</div>
+<div id="themeName">ROSE NEBULA</div>
 
 <video id="cameraVideo" autoplay playsinline muted></video>
-
 <div id="cameraStatus">CAMERA: OFF</div>
 
 <div id="ui">
@@ -169,7 +155,7 @@ import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x03020a);
-scene.fog=new THREE.FogExp2(0x03020a,.009);
+scene.fog=new THREE.FogExp2(0x03020a,.008);
 
 const camera=new THREE.PerspectiveCamera(
   43,innerWidth/innerHeight,.1,100
@@ -181,7 +167,6 @@ const renderer=new THREE.WebGLRenderer({
   antialias:true,
   powerPreference:"high-performance"
 });
-
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -204,7 +189,7 @@ scene.add(treeGroup);
 const TREE_HEIGHT=8;
 const TREE_RADIUS=2.55;
 const COUNT=32000;
-const SNOW_COUNT=1700;
+const SNOW_COUNT=1900;
 
 const rand=(a,b)=>a+Math.random()*(b-a);
 
@@ -213,15 +198,138 @@ function smoothstep(a,b,x){
   return x*x*x*(x*(x*6-15)+10);
 }
 
-function chooseColor(){
-  const palette=[
-    "#f4c9ff","#d59aff","#b9a0ff",
-    "#f5b4e6","#a9dfff","#f5e7ff",
-    "#e8c5ff","#c7b6ff"
-  ];
-  return new THREE.Color(
-    palette[Math.floor(Math.random()*palette.length)]
-  );
+/* =========================
+   CINEMATIC COLOR PALETTES
+========================= */
+
+const palettes=[
+  {
+    name:"ROSE NEBULA",
+    colors:[
+      "#f4c9ff","#d59aff","#b9a0ff",
+      "#f5b4e6","#a9dfff","#f5e7ff",
+      "#e8c5ff","#c7b6ff"
+    ],
+    star:0xffe5ff,
+    ring:0xe8b3ff,
+    blue:0xa9caff,
+    gold:0xffdca8,
+    firework:[0x65caff,0xff83d5,0xb58aff,0x75ffb8]
+  },
+  {
+    name:"WINTER SILVER",
+    colors:[
+      "#ffffff","#e9f0fa","#c9d5e5",
+      "#aebdd0","#f8fbff","#dce8f5",
+      "#b8c7d9","#edf3ff"
+    ],
+    star:0xffffff,
+    ring:0xdce8fa,
+    blue:0xb8d8ff,
+    gold:0xe5edf8,
+    firework:[0xd9ecff,0xffffff,0xaec8e8,0xbedcff]
+  },
+  {
+    name:"MIDNIGHT BLUE",
+    colors:[
+      "#d6f4ff","#a9dfff","#70bdeB",
+      "#6689c9","#e3f5ff","#8db5ed",
+      "#b8d7ff","#526fb0"
+    ],
+    star:0xdaf4ff,
+    ring:0x75caff,
+    blue:0x73aaff,
+    gold:0xb7dfff,
+    firework:[0x65caff,0x9bdcff,0x637cff,0xd6f5ff]
+  },
+  {
+    name:"AURORA FOREST",
+    colors:[
+      "#d6fce9","#a8e9c5","#55c99b",
+      "#167d68","#c5f5d8","#8acfae",
+      "#2d9e7e","#e2fff0"
+    ],
+    star:0xd9ffe9,
+    ring:0x6cdbab,
+    blue:0x8be8cf,
+    gold:0xc8f3d9,
+    firework:[0x75ffb8,0x8debd0,0xd4ffe6,0x36bc9a]
+  },
+  {
+    name:"CHAMPAGNE GOLD",
+    colors:[
+      "#fff9e9","#fff0c9","#e8c17e",
+      "#c99a55","#ffdf9e","#f5d9a2",
+      "#ffe8bd","#d5ad6d"
+    ],
+    star:0xffe8b7,
+    ring:0xffd99b,
+    blue:0xffe6ba,
+    gold:0xffc96d,
+    firework:[0xffd48b,0xffefc4,0xe5ad63,0xffe7a6]
+  }
+];
+
+let currentPalette=0;
+
+const colorArray=new Float32Array(COUNT*3);
+const targetColorArray=new Float32Array(COUNT*3);
+
+function paletteColor(palette,i){
+  const colors=palette.colors;
+  const index=(i*7+Math.floor(i/13))%colors.length;
+  const c=new THREE.Color(colors[index]);
+
+  // 轻微亮度差异，避免颜色过于整齐
+  c.multiplyScalar(.88+Math.random()*.22);
+  return c;
+}
+
+function setTargetPalette(index){
+  currentPalette=(index+palettes.length)%palettes.length;
+  const palette=palettes[currentPalette];
+
+  for(let i=0;i<COUNT;i++){
+    const j=i*3;
+    const c=paletteColor(palette,i);
+
+    targetColorArray[j]=c.r;
+    targetColorArray[j+1]=c.g;
+    targetColorArray[j+2]=c.b;
+  }
+
+  document.getElementById("themeName").textContent=palette.name;
+  document.getElementById("themeName").classList.add("show");
+
+  star.material.color.setHex(palette.star);
+  starGlowSprite.material.color.setHex(palette.star);
+  starLight.color.setHex(palette.star);
+
+  ray1.material.color.setHex(palette.star);
+  ray2.material.color.setHex(palette.star);
+
+  rings.forEach((r,i)=>{
+    r.points.material.color.setHex(
+      i===0?palette.ring:
+      i===1?palette.blue:palette.gold
+    );
+  });
+
+  streams.forEach((s,i)=>{
+    const colors=[palette.blue,palette.ring,palette.gold];
+    s.stream.material.color.setHex(colors[i]);
+    s.head.material.color.setHex(colors[i]);
+  });
+
+  const newFireworks=palette.firework;
+  fireworks.forEach((f,i)=>{
+    f.color=newFireworks[i%newFireworks.length];
+    f.points.material.color.setHex(f.color);
+  });
+}
+
+function nextPalette(){
+  setTargetPalette(currentPalette+1);
 }
 
 /* =========================
@@ -231,7 +339,6 @@ function chooseColor(){
 const pos=new Float32Array(COUNT*3);
 const nebula=new Float32Array(COUNT*3);
 const start=new Float32Array(COUNT*3);
-const color=new Float32Array(COUNT*3);
 const size=new Float32Array(COUNT);
 const phase=new Float32Array(COUNT);
 const revealOrder=new Float32Array(COUNT);
@@ -265,10 +372,14 @@ for(let i=0;i<COUNT;i++){
   nebula[j+1]=rand(-2.6,6.3);
   nebula[j+2]=Math.sin(na)*nr;
 
-  const c=chooseColor();
-  color[j]=c.r;
-  color[j+1]=c.g;
-  color[j+2]=c.b;
+  const c=paletteColor(palettes[0],i);
+  colorArray[j]=c.r;
+  colorArray[j+1]=c.g;
+  colorArray[j+2]=c.b;
+
+  targetColorArray[j]=c.r;
+  targetColorArray[j+1]=c.g;
+  targetColorArray[j+2]=c.b;
 
   size[i]=rand(1.5,4.3);
   phase[i]=Math.random()*Math.PI*2;
@@ -276,11 +387,10 @@ for(let i=0;i<COUNT;i++){
 }
 
 const geometry=new THREE.BufferGeometry();
-
 geometry.setAttribute("position",new THREE.BufferAttribute(pos,3));
 geometry.setAttribute("aNebula",new THREE.BufferAttribute(nebula,3));
 geometry.setAttribute("aStart",new THREE.BufferAttribute(start,3));
-geometry.setAttribute("aColor",new THREE.BufferAttribute(color,3));
+geometry.setAttribute("aColor",new THREE.BufferAttribute(colorArray,3));
 geometry.setAttribute("aSize",new THREE.BufferAttribute(size,1));
 geometry.setAttribute("aPhase",new THREE.BufferAttribute(phase,1));
 geometry.setAttribute("aRevealOrder",new THREE.BufferAttribute(revealOrder,1));
@@ -303,6 +413,7 @@ varying vec3 vColor;
 varying float vAlpha;
 
 void main(){
+
   vec3 introPos=mix(aStart,position,uReveal);
   vec3 p=mix(introPos,aNebula,uMode);
 
@@ -321,7 +432,7 @@ void main(){
   p.y+=cos(t*.7+aPhase)*.025;
   p.z+=sin(t*.6+aPhase*1.7)*.025;
 
-  // 手掌张开时粒子向外扩散
+  // 手势粒子扩散
   vec3 direction=normalize(p-vec3(0.,3.3,0.));
   p+=direction*uSpread*(1.5+length(p)*.65);
 
@@ -329,7 +440,11 @@ void main(){
   vAlpha=(.7+.3*sin(t*2.2+aPhase*3.))*localReveal;
 
   vec4 mv=modelViewMatrix*vec4(p,1.);
-  gl_PointSize=clamp(aSize*uPixelRatio*(32./-mv.z),1.,17.);
+
+  gl_PointSize=clamp(
+    aSize*uPixelRatio*(32./-mv.z),1.,17.
+  );
+
   gl_Position=projectionMatrix*mv;
 }
 `;
@@ -370,17 +485,44 @@ const treeParticles=new THREE.Points(geometry,particleMaterial);
 treeGroup.add(treeParticles);
 
 /* =========================
+   CLICK TREE TO CHANGE COLOR
+========================= */
+
+const raycaster=new THREE.Raycaster();
+raycaster.params.Points.threshold=.32;
+
+const mouse=new THREE.Vector2();
+
+renderer.domElement.addEventListener("click",event=>{
+  // 避免拖动旋转结束时误触
+  if(controls.state!== -1)return;
+
+  const rect=renderer.domElement.getBoundingClientRect();
+
+  mouse.x=((event.clientX-rect.left)/rect.width)*2-1;
+  mouse.y=-((event.clientY-rect.top)/rect.height)*2+1;
+
+  raycaster.setFromCamera(mouse,camera);
+
+  const hits=raycaster.intersectObject(treeParticles);
+
+  if(hits.length){
+    nextPalette();
+  }
+});
+
+/* =========================
    STAR
 ========================= */
 
 const starShape=new THREE.Shape();
-const outer=.42,inner=.18;
 
 for(let i=0;i<10;i++){
-  const r=i%2===0?outer:inner;
+  const r=i%2===0?.42:.18;
   const a=i*Math.PI/5-Math.PI/2;
   const x=Math.cos(a)*r;
   const y=Math.sin(a)*r;
+
   if(i===0)starShape.moveTo(x,y);
   else starShape.lineTo(x,y);
 }
@@ -424,7 +566,6 @@ const starGlowSprite=new THREE.Sprite(
     depthWrite:false
   })
 );
-
 starGlowSprite.position.copy(star.position);
 starGlowSprite.scale.set(3.4,3.4,1);
 treeGroup.add(starGlowSprite);
@@ -455,7 +596,7 @@ starLight.position.copy(star.position);
 treeGroup.add(starLight);
 
 /* =========================
-   BASE RINGS
+   BASE PARTICLE RINGS
 ========================= */
 
 function createRing(radius,count,colorHex,speed,y){
@@ -465,6 +606,7 @@ function createRing(radius,count,colorHex,speed,y){
   for(let i=0;i<count;i++){
     const a=Math.random()*Math.PI*2;
     const r=radius*rand(.92,1.09);
+
     arr[i*3]=Math.cos(a)*r;
     arr[i*3+1]=rand(-.09,.09);
     arr[i*3+2]=Math.sin(a)*r;
@@ -482,6 +624,7 @@ function createRing(radius,count,colorHex,speed,y){
   const points=new THREE.Points(g,m);
   points.position.y=y;
   treeGroup.add(points);
+
   return {points,speed};
 }
 
@@ -528,8 +671,7 @@ function createStream(colorHex,phaseOffset,verticalScale,turns){
     new THREE.SphereGeometry(.075,8,8),
     new THREE.MeshBasicMaterial({
       color:colorHex,
-      transparent:true,
-      opacity:0,
+      transparent:true,opacity:0,
       blending:THREE.AdditiveBlending
     })
   );
@@ -600,263 +742,8 @@ const bgStars=new THREE.Points(
 scene.add(bgStars);
 
 /* =========================
-   VILLAGE
-========================= */
-
-const villageGroup=new THREE.Group();
-treeGroup.add(villageGroup);
-
-const villageMaterials=[];
-
-function villageMat(color,roughness=.75,metalness=0){
-  const m=new THREE.MeshStandardMaterial({
-    color,roughness,metalness,
-    transparent:true,opacity:0
-  });
-  villageMaterials.push(m);
-  return m;
-}
-
-const houseWallMat=villageMat(0x9a78b9);
-const roofMat=villageMat(0x39284f);
-const snowMat=villageMat(0xf1eaff);
-const woodMat=villageMat(0x64456d);
-const windowMat=villageMat(0xffc9f2,.25);
-
-windowMat.emissive=new THREE.Color(0xff8bd8);
-windowMat.emissiveIntensity=1.5;
-
-const trimMat=villageMat(0xd6baff);
-const doorMat=villageMat(0x4a315f);
-
-function addHouse(x,z,scale,rotation){
-  const house=new THREE.Group();
-  house.position.set(x,0,z);
-  house.scale.setScalar(scale);
-  house.rotation.y=rotation;
-  villageGroup.add(house);
-
-  const body=new THREE.Mesh(
-    new THREE.BoxGeometry(1.55,1.25,1.35),
-    houseWallMat
-  );
-  body.position.y=.65;
-  house.add(body);
-
-  const roof=new THREE.Mesh(
-    new THREE.ConeGeometry(1.22,.95,4),
-    roofMat
-  );
-  roof.position.y=1.72;
-  roof.rotation.y=Math.PI/4;
-  house.add(roof);
-
-  const roofSnow=new THREE.Mesh(
-    new THREE.ConeGeometry(1.25,.98,4),
-    snowMat
-  );
-  roofSnow.position.y=1.76;
-  roofSnow.scale.set(1.02,.16,1.02);
-  roofSnow.rotation.y=Math.PI/4;
-  house.add(roofSnow);
-
-  const chimney=new THREE.Mesh(
-    new THREE.BoxGeometry(.22,.65,.22),woodMat
-  );
-  chimney.position.set(.42,2.05,-.25);
-  house.add(chimney);
-
-  const chimneySnow=new THREE.Mesh(
-    new THREE.BoxGeometry(.28,.09,.28),snowMat
-  );
-  chimneySnow.position.set(.42,2.39,-.25);
-  house.add(chimneySnow);
-
-  const door=new THREE.Mesh(
-    new THREE.BoxGeometry(.34,.62,.06),doorMat
-  );
-  door.position.set(0,.32,.71);
-  house.add(door);
-
-  const knob=new THREE.Mesh(
-    new THREE.SphereGeometry(.035,8,8),windowMat
-  );
-  knob.position.set(.1,.32,.755);
-  house.add(knob);
-
-  [-.48,.48].forEach(wx=>{
-    const frame=new THREE.Mesh(
-      new THREE.BoxGeometry(.42,.42,.08),trimMat
-    );
-    frame.position.set(wx,.82,.71);
-    house.add(frame);
-
-    const window=new THREE.Mesh(
-      new THREE.BoxGeometry(.32,.32,.09),windowMat
-    );
-    window.position.set(wx,.82,.76);
-    house.add(window);
-
-    const crossV=new THREE.Mesh(
-      new THREE.BoxGeometry(.035,.32,.02),trimMat
-    );
-    crossV.position.set(wx,.82,.81);
-    house.add(crossV);
-
-    const crossH=new THREE.Mesh(
-      new THREE.BoxGeometry(.32,.035,.02),trimMat
-    );
-    crossH.position.set(wx,.82,.81);
-    house.add(crossH);
-  });
-
-  const snowBase=new THREE.Mesh(
-    new THREE.SphereGeometry(1,16,10),snowMat
-  );
-  snowBase.scale.set(1.25,.18,1.05);
-  snowBase.position.y=-.08;
-  house.add(snowBase);
-}
-
-addHouse(-4.5,-3.2,1.05,.25);
-addHouse(4.4,-3.8,.88,-.3);
-addHouse(0,-6.4,.72,.15);
-
-/* =========================
-   SNOWMEN
-========================= */
-
-const snowmanWhite=villageMat(0xf8f4ff,.4);
-const snowmanDark=villageMat(0x342742);
-const carrotMat=villageMat(0xffa66e);
-const scarfPink=villageMat(0xff82d6);
-const scarfBlue=villageMat(0x80cfff);
-const armMat=villageMat(0x60455d);
-
-function addSnowman(x,z,scale,scarfMaterial){
-  const s=new THREE.Group();
-  s.position.set(x,0,z);
-  s.scale.setScalar(scale);
-  villageGroup.add(s);
-
-  function ball(radius,y){
-    const mesh=new THREE.Mesh(
-      new THREE.SphereGeometry(radius,18,14),
-      snowmanWhite
-    );
-    mesh.position.y=y;
-    s.add(mesh);
-  }
-
-  ball(.48,.48);
-  ball(.34,1.12);
-  ball(.25,1.65);
-
-  [-.09,.09].forEach(px=>{
-    const eye=new THREE.Mesh(
-      new THREE.SphereGeometry(.035,8,8),snowmanDark
-    );
-    eye.position.set(px,1.72,.225);
-    s.add(eye);
-  });
-
-  const nose=new THREE.Mesh(
-    new THREE.ConeGeometry(.055,.25,8),carrotMat
-  );
-  nose.position.set(0,1.64,.31);
-  nose.rotation.x=Math.PI/2;
-  s.add(nose);
-
-  for(let i=0;i<5;i++){
-    const mouth=new THREE.Mesh(
-      new THREE.SphereGeometry(.018,6,6),snowmanDark
-    );
-    mouth.position.set(
-      (i-2)*.045,
-      1.55-Math.abs(i-2)*.012,
-      .235
-    );
-    s.add(mouth);
-  }
-
-  [.95,.78,.61].forEach(y=>{
-    const b=new THREE.Mesh(
-      new THREE.SphereGeometry(.035,8,8),snowmanDark
-    );
-    b.position.set(0,y,.32);
-    s.add(b);
-  });
-
-  const scarf=new THREE.Mesh(
-    new THREE.TorusGeometry(.29,.075,8,24),scarfMaterial
-  );
-  scarf.position.y=1.34;
-  scarf.rotation.x=Math.PI/2;
-  s.add(scarf);
-
-  const scarfTail=new THREE.Mesh(
-    new THREE.BoxGeometry(.12,.38,.07),scarfMaterial
-  );
-  scarfTail.position.set(.17,1.12,.25);
-  scarfTail.rotation.z=-.18;
-  s.add(scarfTail);
-
-  const brim=new THREE.Mesh(
-    new THREE.CylinderGeometry(.3,.3,.08,16),snowmanDark
-  );
-  brim.position.y=1.9;
-  s.add(brim);
-
-  const hat=new THREE.Mesh(
-    new THREE.CylinderGeometry(.2,.23,.38,16),snowmanDark
-  );
-  hat.position.y=2.12;
-  s.add(hat);
-
-  const pom=new THREE.Mesh(
-    new THREE.SphereGeometry(.07,10,10),snowMat
-  );
-  pom.position.y=2.34;
-  s.add(pom);
-
-  [-1,1].forEach(side=>{
-    const arm=new THREE.Mesh(
-      new THREE.CylinderGeometry(.025,.04,.55,8),armMat
-    );
-    arm.position.set(side*.48,1.12,0);
-    arm.rotation.z=side===1?-Math.PI/3:Math.PI/3;
-    s.add(arm);
-  });
-}
-
-addSnowman(-3.7,1.4,.85,scarfPink);
-addSnowman(3.7,1.1,.95,scarfBlue);
-
-/* Village lights */
-
-const villageLights=[];
-
-[
-  [-4.5,1.1,-2.5],
-  [4.4,1.0,-3.2],
-  [0,1.0,-5.7]
-].forEach(([x,y,z])=>{
-  const light=new THREE.PointLight(0xff9edc,0,4);
-  light.position.set(x,y,z);
-  villageGroup.add(light);
-  villageLights.push(light);
-});
-
-/* =========================
    FIREWORKS
 ========================= */
-
-const fireworkPalette=[
-  0x65caff,
-  0xff83d5,
-  0xb58aff,
-  0x75ffb8
-];
 
 const fireworks=[];
 const FIREWORK_COUNT=95;
@@ -864,7 +751,6 @@ const FIREWORK_COUNT=95;
 for(let f=0;f<5;f++){
   const positions=new Float32Array(FIREWORK_COUNT*3);
   const velocities=[];
-  const phases=new Float32Array(FIREWORK_COUNT);
 
   for(let i=0;i<FIREWORK_COUNT;i++){
     const theta=Math.random()*Math.PI*2;
@@ -876,18 +762,15 @@ for(let f=0;f<5;f++){
       Math.cos(phi)*speed,
       Math.sin(phi)*Math.sin(theta)*speed
     );
-
-    phases[i]=Math.random();
   }
 
   const g=new THREE.BufferGeometry();
   g.setAttribute("position",new THREE.BufferAttribute(positions,3));
 
   const material=new THREE.PointsMaterial({
-    color:fireworkPalette[f%fireworkPalette.length],
+    color:palettes[0].firework[f%4],
     size:.085,
-    transparent:true,
-    opacity:0,
+    transparent:true,opacity:0,
     blending:THREE.AdditiveBlending,
     depthWrite:false
   });
@@ -896,13 +779,13 @@ for(let f=0;f<5;f++){
   scene.add(points);
 
   fireworks.push({
-    points,positions,velocities,phases,
+    points,positions,velocities,
     age:rand(0,5),
     duration:rand(2.2,3.4),
     origin:new THREE.Vector3(
       rand(-7,7),rand(4,10),rand(-5,4)
     ),
-    color:fireworkPalette[f%fireworkPalette.length]
+    color:palettes[0].firework[f%4]
   });
 }
 
@@ -913,8 +796,8 @@ function launchFirework(){
   f.age=0;
   f.duration=rand(2.2,3.4);
   f.origin.set(rand(-7,7),rand(5,11),rand(-5,4));
-  f.color=fireworkPalette[
-    Math.floor(Math.random()*fireworkPalette.length)
+  f.color=palettes[currentPalette].firework[
+    Math.floor(Math.random()*4)
   ];
   f.points.material.color.setHex(f.color);
 }
@@ -971,11 +854,8 @@ let handBusy=false;
 
 let targetSpread=0;
 let currentSpread=0;
-
 let handRotation=0;
 let targetHandRotation=0;
-
-let lastGesture="none";
 let lastFireworkTime=0;
 
 function updateCameraStatus(message){
@@ -987,7 +867,6 @@ function distance2D(a,b){
 }
 
 function classifyHand(landmarks){
-  // 指尖与指根的垂直距离判断手指是否伸展
   const fingers=[
     [8,6],[12,10],[16,14],[20,18]
   ];
@@ -1000,13 +879,8 @@ function classifyHand(landmarks){
     }
   });
 
-  // 拇指通过指尖和掌心距离辅助判断
-  const thumbOpen=
-    distance2D(landmarks[4],landmarks[5])>
-    distance2D(landmarks[3],landmarks[5])*.95;
-
   if(extended>=3)return "open";
-  if(extended<=1&&!thumbOpen)return "fist";
+  if(extended<=1)return "fist";
   return "other";
 }
 
@@ -1015,7 +889,6 @@ function onHandResults(results){
 
   if(handsFound.length===0){
     targetSpread=0;
-    lastGesture="none";
     updateCameraStatus("CAMERA ON · SHOW YOUR HAND");
     return;
   }
@@ -1023,7 +896,6 @@ function onHandResults(results){
   const first=handsFound[0];
   const gesture=classifyHand(first);
 
-  // 手掌中心位置控制旋转
   const palmX=(
     first[0].x+first[5].x+
     first[9].x+first[13].x+first[17].x
@@ -1046,14 +918,11 @@ function onHandResults(results){
     updateCameraStatus("HAND DETECTED · MOVE TO ROTATE");
   }
 
-  // 双手同时举高触发烟花
   if(handsFound.length>=2){
     const left=handsFound[0];
     const right=handsFound[1];
 
-    const raised=
-      left[0].y<.45&&right[0].y<.45;
-
+    const raised=left[0].y<.45&&right[0].y<.45;
     const now=performance.now();
 
     if(raised&&now-lastFireworkTime>2500){
@@ -1063,8 +932,6 @@ function onHandResults(results){
       updateCameraStatus("MAGIC HANDS · FIREWORKS!");
     }
   }
-
-  lastGesture=gesture;
 }
 
 async function startCamera(){
@@ -1112,17 +979,12 @@ async function startCamera(){
     cameraBtn.classList.add("active");
 
     updateCameraStatus("CAMERA ON · SHOW YOUR HAND");
-
     detectHands();
 
   }catch(error){
     console.error(error);
-
     stopCamera();
-
-    updateCameraStatus(
-      "CAMERA ERROR · CHECK PERMISSION / HTTPS"
-    );
+    updateCameraStatus("CAMERA ERROR · CHECK HTTPS");
     alert("摄像头启动失败，请检查浏览器权限，并使用 HTTPS 或 localhost 打开页面。");
   }
 }
@@ -1132,13 +994,11 @@ async function detectHands(){
 
   if(video.readyState>=2&&!handBusy){
     handBusy=true;
-
     try{
       await hands.send({image:video});
     }catch(error){
-      console.warn("Hand tracking:",error);
+      console.warn(error);
     }
-
     handBusy=false;
   }
 
@@ -1164,6 +1024,7 @@ function stopCamera(){
   video.srcObject=null;
   targetSpread=0;
   targetHandRotation=0;
+
   cameraBtn.textContent="CAMERA";
   cameraBtn.classList.remove("active");
   updateCameraStatus("CAMERA: OFF");
@@ -1187,39 +1048,55 @@ function animate(){
   const delta=Math.min(clock.getDelta(),.04);
   const elapsed=clock.elapsedTime;
 
-  // 圣诞树从下向上逐渐形成
+  // 粒子颜色平滑渐变
+  const colorSpeed=Math.min(delta*2.2,1);
+
+  for(let i=0;i<colorArray.length;i++){
+    colorArray[i]+=
+      (targetColorArray[i]-colorArray[i])*colorSpeed;
+  }
+
+  geometry.attributes.aColor.needsUpdate=true;
+
+  // 树由下向上形成
   const reveal=smoothstep(1,11,elapsed);
 
   particleMaterial.uniforms.uTime.value=elapsed;
   particleMaterial.uniforms.uReveal.value=reveal;
 
-  currentMode+=(targetMode-currentMode)*Math.min(delta*1.6,1);
+  currentMode+=(targetMode-currentMode)*
+               Math.min(delta*1.6,1);
+
   particleMaterial.uniforms.uMode.value=currentMode;
 
-  // 手势粒子扩散平滑过渡
+  // 手势扩散
   currentSpread+=(targetSpread-currentSpread)*
                  Math.min(delta*3.5,1);
 
   particleMaterial.uniforms.uSpread.value=currentSpread;
 
-  // 手掌左右移动控制树的旋转
+  // 树的旋转
   handRotation+=(targetHandRotation-handRotation)*
                 Math.min(delta*3,1);
 
   treeGroup.rotation.y+=delta*.035;
-  treeGroup.rotation.y+=
-    (handRotation-treeGroup.rotation.y)*delta*1.4;
 
-  // Merry Christmas 渐显
+  if(cameraRunning){
+    treeGroup.rotation.y+=
+      (handRotation-treeGroup.rotation.y)*delta*1.4;
+  }
+
+  // 文字出现
   if(elapsed>8){
     document.getElementById("christmasTitle")
       .classList.add("show");
   }
 
-  // 顶部星星
+  // 星星
   const starReveal=smoothstep(9.5,12,elapsed);
 
   star.material.opacity=starReveal;
+
   starGlowSprite.material.opacity=
     starReveal*(.7+.3*Math.sin(elapsed*2.8));
 
@@ -1240,7 +1117,7 @@ function animate(){
   ray1.scale.y=1.1+Math.sin(elapsed*3)*.35;
   ray2.scale.y=1.0+Math.sin(elapsed*2.5+1)*.3;
 
-  // 环绕光环
+  // 光环
   rings.forEach(({points,speed})=>{
     points.rotation.y+=delta*speed;
     points.material.opacity=
@@ -1277,18 +1154,7 @@ function animate(){
     s.head.material.opacity=starReveal;
   });
 
-  // 小屋和雪人渐显
-  const villageReveal=smoothstep(3,9.5,elapsed);
-
-  villageMaterials.forEach(m=>{
-    m.opacity=villageReveal;
-  });
-
-  villageLights.forEach(light=>{
-    light.intensity=2.2*villageReveal;
-  });
-
-  // 飘雪
+  // 雪花
   const sp=snowGeometry.attributes.position.array;
 
   for(let i=0;i<SNOW_COUNT;i++){
@@ -1318,8 +1184,8 @@ function animate(){
         rand(-7,7),rand(4,10),rand(-5,4)
       );
 
-      f.color=fireworkPalette[
-        Math.floor(Math.random()*fireworkPalette.length)
+      f.color=palettes[currentPalette].firework[
+        Math.floor(Math.random()*4)
       ];
 
       f.points.material.color.setHex(f.color);
@@ -1363,6 +1229,12 @@ function animate(){
 animate();
 
 /* =========================
+   INITIAL PALETTE
+========================= */
+
+setTargetPalette(0);
+
+/* =========================
    RESIZE
 ========================= */
 
@@ -1378,7 +1250,6 @@ window.addEventListener("resize",()=>{
   particleMaterial.uniforms.uPixelRatio.value=ratio;
 });
 
-/* Cleanup */
 window.addEventListener("beforeunload",stopCamera);
 
 </script>
