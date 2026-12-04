@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -9,85 +10,55 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{
   width:100%;height:100%;overflow:hidden;
-  background:#02010a;
-  font-family:Arial,sans-serif;
+  background:#02010a;font-family:Arial,sans-serif
 }
 canvas{display:block}
 #ui{
-  position:fixed;
-  left:30px;top:28px;
-  z-index:10;
-  color:#dcd6ff;
-  letter-spacing:3px;
-  font-size:11px;
+  position:fixed;left:30px;top:28px;z-index:10;
+  color:#dcd6ff;letter-spacing:3px;font-size:11px
 }
 #ui h1{
-  font-size:17px;
-  font-weight:300;
-  letter-spacing:5px;
-  margin-bottom:9px;
-  color:#e8dcff;
-  text-shadow:0 0 18px #9c6cff;
+  font-size:17px;font-weight:300;letter-spacing:5px;
+  margin-bottom:9px;color:#e8dcff;
+  text-shadow:0 0 18px #9c6cff
 }
-#ui p{
-  opacity:.55;
-  font-size:10px;
-  letter-spacing:2px;
-}
+#ui p{opacity:.55;font-size:10px;letter-spacing:2px}
 .buttons{
-  position:fixed;
-  right:30px;top:28px;
-  display:flex;gap:10px;
-  z-index:10;
+  position:fixed;right:30px;top:28px;
+  display:flex;gap:10px;z-index:10
 }
 button{
-  padding:10px 18px;
-  color:#d9caff;
-  background:rgba(25,15,50,.35);
-  border:1px solid rgba(190,150,255,.35);
-  border-radius:30px;
-  letter-spacing:2px;
-  font-size:10px;
-  cursor:pointer;
-  backdrop-filter:blur(10px);
-  transition:.3s;
+  padding:10px 18px;color:#e4d4ff;
+  background:rgba(25,15,50,.45);
+  border:1px solid rgba(190,150,255,.4);
+  border-radius:30px;letter-spacing:2px;
+  font-size:10px;cursor:pointer;
+  backdrop-filter:blur(10px);transition:.3s
 }
 button:hover{
   background:rgba(150,100,255,.22);
-  box-shadow:0 0 22px #8060ff55;
+  box-shadow:0 0 22px #8060ff55
 }
 #message{
-  position:fixed;
-  bottom:10%;
-  width:100%;
-  text-align:center;
-  color:#f3dfff;
-  letter-spacing:8px;
-  font-size:clamp(18px,3vw,32px);
-  font-weight:200;
-  opacity:0;
+  position:fixed;bottom:10%;width:100%;
+  text-align:center;color:#f3dfff;
+  letter-spacing:8px;font-size:clamp(18px,3vw,32px);
+  font-weight:200;opacity:0;
   text-shadow:0 0 15px #c88cff,0 0 40px #8055ff;
-  transition:opacity 2s;
-  pointer-events:none;
+  transition:opacity 2s;pointer-events:none
 }
 #sub{
-  position:fixed;
-  bottom:6%;
-  width:100%;
-  text-align:center;
-  color:#b8a5e8;
-  font-size:9px;
-  letter-spacing:5px;
-  opacity:.4;
-  pointer-events:none;
+  position:fixed;bottom:6%;width:100%;
+  text-align:center;color:#b8a5e8;
+  font-size:9px;letter-spacing:5px;
+  opacity:.4;pointer-events:none
 }
 @media(max-width:600px){
   #ui{left:15px;top:18px}
-  #ui h1{font-size:13px;letter-spacing:3px}
-  #ui p{font-size:8px;letter-spacing:1px}
-  .buttons{right:12px;top:75px;gap:6px}
+  #ui h1{font-size:13px}
+  #ui p{font-size:8px}
+  .buttons{right:12px;top:70px;gap:6px}
   button{padding:9px 12px;font-size:9px}
-  #message{letter-spacing:4px}
 }
 </style>
 </head>
@@ -117,19 +88,16 @@ button:hover{
 </script>
 
 <script type="module">
-
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 
-// ---------- Scene ----------
+/* ================= SCENE ================= */
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color("#02010a");
-scene.fog=new THREE.FogExp2(0x03020b,.0012);
+scene.fog=new THREE.FogExp2(0x03020b,.0017);
 
-const camera=new THREE.PerspectiveCamera(
-  45,innerWidth/innerHeight,.1,300
-);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,300);
 camera.position.set(0,3.3,22);
 
 const renderer=new THREE.WebGLRenderer({
@@ -145,175 +113,114 @@ document.body.appendChild(renderer.domElement);
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
-controls.dampingFactor=.045;
 controls.enablePan=false;
 controls.minDistance=13;
 controls.maxDistance=38;
 controls.maxPolarAngle=Math.PI*.78;
 controls.target.set(0,2.1,0);
 
-// ---------- Lights ----------
+/* ================= LIGHTS ================= */
 
-scene.add(new THREE.AmbientLight(0x76649e,1.8));
+scene.add(new THREE.AmbientLight(0x8b72bb,1.65));
 
-const keyLight=new THREE.PointLight(0xc5a3ff,65,70);
-keyLight.position.set(-7,10,8);
+const keyLight=new THREE.PointLight(0xe3baff,65,70);
+keyLight.position.set(-7,9,8);
 scene.add(keyLight);
 
-const blueLight=new THREE.PointLight(0x529dff,45,65);
-blueLight.position.set(9,4,-10);
+const blueLight=new THREE.PointLight(0x62baff,42,65);
+blueLight.position.set(9,3,-10);
 scene.add(blueLight);
 
-const pinkLight=new THREE.PointLight(0xff8fe2,22,35);
+const pinkLight=new THREE.PointLight(0xff8fda,28,40);
 pinkLight.position.set(0,2,7);
 scene.add(pinkLight);
 
-// ---------- Glow texture ----------
+/* ================= GLOW TEXTURE ================= */
 
 function glowTexture(){
   const c=document.createElement("canvas");
   c.width=c.height=128;
   const ctx=c.getContext("2d");
-
   const g=ctx.createRadialGradient(64,64,0,64,64,64);
   g.addColorStop(0,"rgba(255,255,255,1)");
-  g.addColorStop(.12,"rgba(255,230,255,.95)");
-  g.addColorStop(.30,"rgba(210,140,255,.55)");
-  g.addColorStop(.55,"rgba(120,80,255,.18)");
-  g.addColorStop(1,"rgba(100,50,255,0)");
-
+  g.addColorStop(.12,"rgba(255,235,255,.95)");
+  g.addColorStop(.32,"rgba(220,150,255,.42)");
+  g.addColorStop(.65,"rgba(125,100,255,.12)");
+  g.addColorStop(1,"rgba(80,40,255,0)");
   ctx.fillStyle=g;
   ctx.fillRect(0,0,128,128);
-
-  const tex=new THREE.CanvasTexture(c);
-  tex.colorSpace=THREE.SRGBColorSpace;
-  return tex;
+  return new THREE.CanvasTexture(c);
 }
-
 const glowMap=glowTexture();
 
-// ---------- Background star field ----------
-
-const backgroundStars=new THREE.Group();
-scene.add(backgroundStars);
+/* ================= STARFIELD ================= */
 
 function createStarField(count,radius){
   const pos=new Float32Array(count*3);
-  const colors=new Float32Array(count*3);
-
-  const palette=[
-    new THREE.Color("#b9baff"),
-    new THREE.Color("#e8c7ff"),
-    new THREE.Color("#8ddcff"),
-    new THREE.Color("#fff4e6"),
-    new THREE.Color("#ffc8f3")
-  ];
+  const col=new Float32Array(count*3);
+  const palette=["#b9baff","#e8c7ff","#8ddcff","#fff4e6"];
 
   for(let i=0;i<count;i++){
-    const i3=i*3;
+    const k=i*3;
     const theta=Math.random()*Math.PI*2;
     const u=Math.random()*2-1;
     const r=radius+Math.random()*15;
     const s=Math.sqrt(1-u*u);
 
-    pos[i3]=r*s*Math.cos(theta);
-    pos[i3+1]=r*u;
-    pos[i3+2]=r*s*Math.sin(theta);
+    pos[k]=r*s*Math.cos(theta);
+    pos[k+1]=r*u;
+    pos[k+2]=r*s*Math.sin(theta);
 
-    const color=palette[Math.floor(Math.random()*palette.length)];
-    colors[i3]=color.r;
-    colors[i3+1]=color.g;
-    colors[i3+2]=color.b;
+    const c=new THREE.Color(palette[Math.floor(Math.random()*palette.length)]);
+    col[k]=c.r;col[k+1]=c.g;col[k+2]=c.b;
   }
 
   const geo=new THREE.BufferGeometry();
   geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
-  geo.setAttribute("color",new THREE.BufferAttribute(colors,3));
+  geo.setAttribute("color",new THREE.BufferAttribute(col,3));
 
-  const mat=new THREE.PointsMaterial({
-    size:.075,
-    vertexColors:true,
-    transparent:true,
-    opacity:.95,
-    depthWrite:false,
-    blending:THREE.AdditiveBlending
-  });
-
-  return new THREE.Points(geo,mat);
+  return new THREE.Points(geo,new THREE.PointsMaterial({
+    size:.065,vertexColors:true,transparent:true,opacity:.9,
+    depthWrite:false,blending:THREE.AdditiveBlending
+  }));
 }
 
-backgroundStars.add(createStarField(7500,55));
+const backgroundStars=new THREE.Group();
+scene.add(backgroundStars);
+backgroundStars.add(createStarField(6500,55));
 
-// ---------- Nebula canvas ----------
+/* ================= NEBULA ================= */
 
 function makeNebulaTexture(){
   const c=document.createElement("canvas");
-  c.width=1024;
-  c.height=512;
+  c.width=1024;c.height=512;
   const ctx=c.getContext("2d");
 
-  // Base soft color haze
-  const base=ctx.createLinearGradient(0,0,1024,512);
-  base.addColorStop(0,"rgba(80,35,180,.10)");
-  base.addColorStop(.45,"rgba(40,65,180,.04)");
-  base.addColorStop(1,"rgba(130,35,150,.10)");
-  ctx.fillStyle=base;
-  ctx.fillRect(0,0,1024,512);
-
-  // Main luminous nebula clouds
   for(let i=0;i<150;i++){
     const x=Math.random()*1024;
     const y=Math.random()*512;
-    const r=50+Math.random()*210;
-
-    const hues=[255,270,220,195,300,320];
-    const hue=hues[Math.floor(Math.random()*hues.length)];
-
-    const alpha=.10+Math.random()*.16;
+    const r=70+Math.random()*230;
+    const hue=[255,270,220,195,300][Math.floor(Math.random()*5)];
+    const alpha=.07+Math.random()*.12;
     const g=ctx.createRadialGradient(x,y,0,x,y,r);
-
     g.addColorStop(0,`hsla(${hue},95%,72%,${alpha})`);
-    g.addColorStop(.25,`hsla(${hue},90%,62%,${alpha*.75})`);
-    g.addColorStop(.55,`hsla(${hue},85%,50%,${alpha*.28})`);
+    g.addColorStop(.45,`hsla(${hue},85%,55%,.055)`);
     g.addColorStop(1,`hsla(${hue},90%,40%,0)`);
-
     ctx.fillStyle=g;
     ctx.fillRect(x-r,y-r,r*2,r*2);
   }
 
-  // Nebula dust filaments
-  for(let i=0;i<420;i++){
-    ctx.strokeStyle=`rgba(190,170,255,${.015+Math.random()*.055})`;
-    ctx.lineWidth=.4+Math.random()*2.2;
-
+  for(let i=0;i<230;i++){
+    ctx.strokeStyle=`rgba(190,170,255,${Math.random()*.055})`;
+    ctx.lineWidth=.5+Math.random()*2;
     ctx.beginPath();
-    let x=Math.random()*1024;
-    let y=Math.random()*512;
-
+    let x=Math.random()*1024,y=Math.random()*512;
     ctx.moveTo(x,y);
-    ctx.bezierCurveTo(
-      x+80,y-60,
-      x+120,y+80,
-      x+250,y+Math.random()*90-45
-    );
+    ctx.bezierCurveTo(x+80,y-60,x+120,y+80,
+      x+250,y+Math.random()*90-45);
     ctx.stroke();
   }
-
-  // Tiny luminous dust
-  for(let i=0;i<1200;i++){
-    const x=Math.random()*1024;
-    const y=Math.random()*512;
-    const r=Math.random()*1.5;
-
-    ctx.fillStyle=`rgba(210,205,255,${Math.random()*.35})`;
-    ctx.beginPath();
-    ctx.arc(x,y,r,0,Math.PI*2);
-    ctx.fill();
-  }
-
-  const tex=new THREE.CanvasTexture(c);
-  tex.colorSpace=THREE.SRGBColorSpace;
-  return tex;
+  return new THREE.CanvasTexture(c);
 }
 
 const nebulaTex=makeNebulaTexture();
@@ -321,312 +228,153 @@ const nebulaGroup=new THREE.Group();
 scene.add(nebulaGroup);
 
 function nebulaPlane(color,opacity,w,h,x,y,z){
-  const m=new THREE.MeshBasicMaterial({
-    map:nebulaTex,
-    color,
-    transparent:true,
-    opacity,
-    blending:THREE.AdditiveBlending,
-    depthWrite:false,
-    side:THREE.DoubleSide
-  });
-
   const mesh=new THREE.Mesh(
-    new THREE.PlaneGeometry(w,h),m
+    new THREE.PlaneGeometry(w,h),
+    new THREE.MeshBasicMaterial({
+      map:nebulaTex,color,transparent:true,opacity,
+      blending:THREE.AdditiveBlending,
+      depthWrite:false,side:THREE.DoubleSide
+    })
   );
-
   mesh.position.set(x,y,z);
   mesh.rotation.z=(Math.random()-.5)*.3;
   nebulaGroup.add(mesh);
-  return mesh;
 }
+nebulaPlane(0x9b62ff,.85,52,28,-8,7,-27);
+nebulaPlane(0x438dff,.72,48,25,10,3,-31);
+nebulaPlane(0xd28aff,.58,40,23,0,13,-35);
+nebulaPlane(0x397aff,.5,45,22,4,-9,-37);
 
-// Larger and brighter overlapping nebula sheets
-nebulaPlane(0x9a62ff,.92,58,31,-7,7,-22);
-nebulaPlane(0x438dff,.78,52,28,12,2,-27);
-nebulaPlane(0xd28aff,.66,45,25,1,13,-31);
-nebulaPlane(0x397aff,.62,48,24,4,-9,-33);
-nebulaPlane(0xff8ce8,.38,35,22,-15,-2,-25);
+/* ================= GALAXY ================= */
 
-// ---------- Extra nebula glow sprites ----------
-
-const nebulaGlows=new THREE.Group();
-scene.add(nebulaGlows);
-
-function addNebulaGlow(x,y,z,color,sx,sy,opacity){
-  const sprite=new THREE.Sprite(
-    new THREE.SpriteMaterial({
-      map:glowMap,
-      color,
-      transparent:true,
-      opacity,
-      blending:THREE.AdditiveBlending,
-      depthWrite:false
-    })
-  );
-
-  sprite.position.set(x,y,z);
-  sprite.scale.set(sx,sy,1);
-  nebulaGlows.add(sprite);
-  return sprite;
-}
-
-addNebulaGlow(-10,7,-18,0x9d65ff,25,19,.28);
-addNebulaGlow(10,3,-20,0x4a8dff,27,20,.25);
-addNebulaGlow(0,12,-24,0xe58aff,22,15,.2);
-addNebulaGlow(-15,-3,-22,0xff8bdc,18,14,.16);
-
-// ---------- Galaxy dust spiral ----------
-
-const galaxyCount=18000;
+const galaxyCount=16000;
 const galaxyPos=new Float32Array(galaxyCount*3);
 const galaxyCol=new Float32Array(galaxyCount*3);
-
-const galaxyPalette=[
-  new THREE.Color("#8d78ff"),
-  new THREE.Color("#bca0ff"),
-  new THREE.Color("#71caff"),
-  new THREE.Color("#e9c8ff"),
-  new THREE.Color("#ffffff"),
-  new THREE.Color("#ffb9ed")
-];
+const galaxyPalette=["#8d78ff","#bca0ff","#71caff","#e9c8ff","#ffffff"];
 
 for(let i=0;i<galaxyCount;i++){
   const k=i*3;
   const arm=Math.floor(Math.random()*4);
-  const radius=3+Math.random()*25;
+  const radius=4+Math.random()*28;
   const angle=radius*.19+arm*Math.PI/2+Math.random()*.55;
-
   galaxyPos[k]=Math.cos(angle)*radius;
-  galaxyPos[k+1]=(Math.random()-.5)*3+
-                 Math.sin(radius*.2)*.5;
+  galaxyPos[k+1]=(Math.random()-.5)*3+Math.sin(radius*.2)*.5;
+  galaxyPos[k+2]=Math.sin(angle)*radius-23;
 
-  // Brought closer so the galaxy is more visible
-  galaxyPos[k+2]=Math.sin(angle)*radius-17;
-
-  const col=galaxyPalette[
-    Math.floor(Math.random()*galaxyPalette.length)
-  ];
-
-  galaxyCol[k]=col.r;
-  galaxyCol[k+1]=col.g;
-  galaxyCol[k+2]=col.b;
+  const c=new THREE.Color(galaxyPalette[Math.floor(Math.random()*galaxyPalette.length)]);
+  galaxyCol[k]=c.r;galaxyCol[k+1]=c.g;galaxyCol[k+2]=c.b;
 }
 
 const galaxyGeo=new THREE.BufferGeometry();
-galaxyGeo.setAttribute(
-  "position",new THREE.BufferAttribute(galaxyPos,3)
-);
-galaxyGeo.setAttribute(
-  "color",new THREE.BufferAttribute(galaxyCol,3)
-);
+galaxyGeo.setAttribute("position",new THREE.BufferAttribute(galaxyPos,3));
+galaxyGeo.setAttribute("color",new THREE.BufferAttribute(galaxyCol,3));
 
-const galaxyMat=new THREE.PointsMaterial({
-  size:.075,
-  vertexColors:true,
-  transparent:true,
-  opacity:.95,
-  blending:THREE.AdditiveBlending,
-  depthWrite:false
-});
-
-const galaxy=new THREE.Points(galaxyGeo,galaxyMat);
+const galaxy=new THREE.Points(galaxyGeo,new THREE.PointsMaterial({
+  size:.065,vertexColors:true,transparent:true,opacity:.95,
+  blending:THREE.AdditiveBlending,depthWrite:false
+}));
 scene.add(galaxy);
 
-// ---------- Planets ----------
+/* ================= PLANETS ================= */
 
 const planets=new THREE.Group();
 scene.add(planets);
 
 function makePlanetTexture(base,accent){
   const c=document.createElement("canvas");
-  c.width=1024;
-  c.height=512;
+  c.width=1024;c.height=512;
   const ctx=c.getContext("2d");
+  ctx.fillStyle=base;ctx.fillRect(0,0,1024,512);
 
-  ctx.fillStyle=base;
-  ctx.fillRect(0,0,1024,512);
-
-  // Planet surface bands
-  for(let i=0;i<320;i++){
-    const x=Math.random()*1024;
-    const y=Math.random()*512;
-    const w=20+Math.random()*180;
-    const h=3+Math.random()*24;
-
-    ctx.globalAlpha=.04+Math.random()*.15;
+  for(let i=0;i<260;i++){
+    const x=Math.random()*1024,y=Math.random()*512;
+    ctx.globalAlpha=.04+Math.random()*.16;
     ctx.fillStyle=accent;
     ctx.beginPath();
-    ctx.ellipse(x,y,w,h,Math.random()*.3,0,Math.PI*2);
+    ctx.ellipse(x,y,20+Math.random()*180,3+Math.random()*24,
+      Math.random()*.3,0,Math.PI*2);
     ctx.fill();
   }
-
-  // Surface cloud texture
-  for(let i=0;i<110;i++){
-    const x=Math.random()*1024;
-    const y=Math.random()*512;
-    const r=10+Math.random()*65;
-
-    const g=ctx.createRadialGradient(x,y,0,x,y,r);
-    g.addColorStop(0,"rgba(255,255,255,.16)");
-    g.addColorStop(1,"rgba(255,255,255,0)");
-
-    ctx.globalAlpha=1;
-    ctx.fillStyle=g;
-    ctx.fillRect(x-r,y-r,r*2,r*2);
-  }
-
   ctx.globalAlpha=1;
   return new THREE.CanvasTexture(c);
 }
 
-function createPlanet({
-  radius,position,base,accent,glow,ring=false
-}){
+function createPlanet({radius,position,base,accent,glow,ring=false}){
   const group=new THREE.Group();
   group.position.set(...position);
   planets.add(group);
 
-  const tex=makePlanetTexture(base,accent);
-
   const sphere=new THREE.Mesh(
     new THREE.SphereGeometry(radius,96,96),
     new THREE.MeshStandardMaterial({
-      map:tex,
-      roughness:.88,
-      metalness:.05
+      map:makePlanetTexture(base,accent),roughness:.85,metalness:.05
     })
   );
   group.add(sphere);
 
-  // Atmosphere rim
   const atmosphere=new THREE.Mesh(
-    new THREE.SphereGeometry(radius*1.09,80,80),
-    new THREE.ShaderMaterial({
-      uniforms:{
-        glowColor:{value:new THREE.Color(glow)}
-      },
-      vertexShader:`
-        varying vec3 vNormal;
-        varying vec3 vView;
-        void main(){
-          vec4 mv=modelViewMatrix*vec4(position,1.);
-          vNormal=normalize(normalMatrix*normal);
-          vView=-mv.xyz;
-          gl_Position=projectionMatrix*mv;
-        }
-      `,
-      fragmentShader:`
-        varying vec3 vNormal;
-        varying vec3 vView;
-        uniform vec3 glowColor;
-        void main(){
-          float f=pow(1.-max(dot(normalize(vNormal),
-                    normalize(vView)),0.),2.6);
-          gl_FragColor=vec4(glowColor*(1.+f),f*.85);
-        }
-      `,
-      transparent:true,
+    new THREE.SphereGeometry(radius*1.08,80,80),
+    new THREE.MeshBasicMaterial({
+      color:glow,transparent:true,opacity:.16,
       blending:THREE.AdditiveBlending,
-      side:THREE.BackSide,
-      depthWrite:false
+      side:THREE.BackSide,depthWrite:false
     })
   );
   group.add(atmosphere);
 
-  // Outer halo
-  const halo=new THREE.Sprite(
-    new THREE.SpriteMaterial({
-      map:glowMap,
-      color:glow,
-      transparent:true,
-      opacity:.58,
-      blending:THREE.AdditiveBlending,
-      depthWrite:false
-    })
-  );
-
-  halo.scale.set(radius*5.2,radius*5.2,1);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({
+    map:glowMap,color:glow,transparent:true,opacity:.6,
+    blending:THREE.AdditiveBlending,depthWrite:false
+  }));
+  halo.scale.set(radius*5.5,radius*5.5,1);
   group.add(halo);
 
   if(ring){
-    const ringMesh=new THREE.Mesh(
-      new THREE.RingGeometry(radius*1.35,radius*1.8,180),
-      new THREE.MeshBasicMaterial({
-        color:glow,
-        transparent:true,
-        opacity:.42,
-        side:THREE.DoubleSide,
-        blending:THREE.AdditiveBlending,
-        depthWrite:false
-      })
-    );
-
-    ringMesh.rotation.x=1.12;
-    ringMesh.rotation.y=.2;
-    group.add(ringMesh);
-
-    const ring2=new THREE.Mesh(
-      new THREE.RingGeometry(radius*1.9,radius*2.02,180),
-      new THREE.MeshBasicMaterial({
-        color:0xd8caff,
-        transparent:true,
-        opacity:.22,
-        side:THREE.DoubleSide,
-        blending:THREE.AdditiveBlending,
-        depthWrite:false
-      })
-    );
-
-    ring2.rotation.copy(ringMesh.rotation);
-    group.add(ring2);
+    for(const [inner,outer,opacity,color] of [
+      [1.35,1.8,.42,glow],[1.9,2.02,.2,0xd8caff]
+    ]){
+      const rm=new THREE.Mesh(
+        new THREE.RingGeometry(radius*inner,radius*outer,180),
+        new THREE.MeshBasicMaterial({
+          color,transparent:true,opacity,
+          side:THREE.DoubleSide,
+          blending:THREE.AdditiveBlending,depthWrite:false
+        })
+      );
+      rm.rotation.x=1.12;rm.rotation.y=.2;
+      group.add(rm);
+    }
   }
-
   return group;
 }
 
-// Large violet planet
 const planetA=createPlanet({
-  radius:3.5,
-  position:[-8.5,7,-13],
-  base:"#151029",
-  accent:"#8374dc",
-  glow:"#a28bff",
-  ring:true
+  radius:3.2,position:[-10,8,-17],
+  base:"#151029",accent:"#8374dc",glow:"#a28bff",ring:true
 });
-
-// Blue planet
 const planetB=createPlanet({
-  radius:1.65,
-  position:[8.5,5,-17],
-  base:"#101d38",
-  accent:"#76b8ff",
-  glow:"#6dbdff",
-  ring:false
+  radius:1.5,position:[12,5,-21],
+  base:"#101d38",accent:"#76b8ff",glow:"#6dbdff"
 });
-
-// Small moon
 const moon=createPlanet({
-  radius:.62,
-  position:[7,10,-12],
-  base:"#27213e",
-  accent:"#d3c4ff",
-  glow:"#c8b5ff",
-  ring:false
+  radius:.55,position:[7,11,-15],
+  base:"#27213e",accent:"#d3c4ff",glow:"#c8b5ff"
 });
 
-// Planet illumination
-const violetPlanetLight=new THREE.PointLight(0x8c73ff,24,40);
-violetPlanetLight.position.set(-9,10,-12);
+const violetPlanetLight=new THREE.PointLight(0x8c73ff,18,35);
+violetPlanetLight.position.set(-10,12,-16);
 scene.add(violetPlanetLight);
 
-const bluePlanetLight=new THREE.PointLight(0x6ebdff,18,32);
-bluePlanetLight.position.set(10,7,-16);
+const bluePlanetLight=new THREE.PointLight(0x6ebdff,12,28);
+bluePlanetLight.position.set(13,7,-22);
 scene.add(bluePlanetLight);
 
-// ---------- Christmas tree particles ----------
+/* =====================================================
+   IMPROVED PARTICLE CHRISTMAS TREE
+   More dense, layered, clear and vivid pink-purple-blue
+===================================================== */
 
-const TREE_COUNT=32000;
+const TREE_COUNT=52000;
 
 const treePositions=new Float32Array(TREE_COUNT*3);
 const nebulaPositions=new Float32Array(TREE_COUNT*3);
@@ -634,50 +382,76 @@ const colors=new Float32Array(TREE_COUNT*3);
 const sizes=new Float32Array(TREE_COUNT);
 const phases=new Float32Array(TREE_COUNT);
 
-const colorPalette=[
-  new THREE.Color("#ffb9ef"),
-  new THREE.Color("#e8a6ff"),
-  new THREE.Color("#c49aff"),
-  new THREE.Color("#9edaff"),
-  new THREE.Color("#f4caff"),
-  new THREE.Color("#ffd9f4"),
-  new THREE.Color("#82cfff")
+const palette=[
+  new THREE.Color("#ff9de2"), // vivid pink
+  new THREE.Color("#ffb9ef"), // candy pink
+  new THREE.Color("#e4a0ff"), // lilac
+  new THREE.Color("#bd8cff"), // violet
+  new THREE.Color("#a4a0ff"), // lavender blue
+  new THREE.Color("#83d9ff"), // ice blue
+  new THREE.Color("#c8f0ff"), // icy highlight
+  new THREE.Color("#f8d9ff")  // pale pink
 ];
 
 for(let i=0;i<TREE_COUNT;i++){
   const k=i*3;
 
+  // y distribution: tree height
   const t=Math.random();
-  const y=t*8.8;
-  const maxR=(1-t)*2.65;
+  const y=t*9.2;
+
+  // Full cone silhouette
+  const maxR=(1-t)*3.05;
   const angle=Math.random()*Math.PI*2;
 
-  let r=Math.sqrt(Math.random())*maxR;
+  // Dense interior + outer bough silhouette
+  const layer=Math.random();
+  let r;
 
-  const branchWave=Math.sin(y*5.5+angle*2.4);
-  r+=branchWave*.11*(1-t);
+  if(layer<.66){
+    // Dense inner body
+    r=Math.sqrt(Math.random())*maxR*.88;
+  }else{
+    // Outer branch layer, gives a defined tree outline
+    r=maxR*(.72+Math.random()*.28);
+  }
 
-  treePositions[k]=Math.cos(angle)*r;
-  treePositions[k+1]=y-4.35;
-  treePositions[k+2]=Math.sin(angle)*r;
+  // Gentle branch tiers, not a spiral / not grass-like
+  const tierWave=Math.sin(y*6.2+angle*1.7);
+  r+=tierWave*.09*(1-t);
 
-  // Nebula mode positions
-  const nr=2+Math.random()*9;
+  // Fine natural irregularity
+  r+= (Math.random()-.5)*.10;
+
+  treePositions[k]=Math.cos(angle)*Math.max(0,r);
+  treePositions[k+1]=y-4.55;
+  treePositions[k+2]=Math.sin(angle)*Math.max(0,r);
+
+  // Nebula destination
+  const nr=2.5+Math.random()*10.5;
   const na=Math.random()*Math.PI*2;
-  const ny=(Math.random()-.5)*12;
-
+  const ny=(Math.random()-.5)*13;
   nebulaPositions[k]=Math.cos(na)*nr;
   nebulaPositions[k+1]=ny;
   nebulaPositions[k+2]=Math.sin(na)*nr;
 
-  const c=colorPalette[Math.floor(Math.random()*colorPalette.length)];
-  const mix=Math.random()*.28;
+  // Pink / purple / blue distribution
+  let c;
+  const roll=Math.random();
+  if(roll<.34)c=palette[0];
+  else if(roll<.52)c=palette[1];
+  else if(roll<.70)c=palette[2];
+  else if(roll<.82)c=palette[3];
+  else if(roll<.92)c=palette[5];
+  else c=palette[6];
 
-  colors[k]=THREE.MathUtils.lerp(c.r,1,mix);
-  colors[k+1]=THREE.MathUtils.lerp(c.g,1,mix);
-  colors[k+2]=THREE.MathUtils.lerp(c.b,1,mix);
+  const bright=.12+Math.random()*.24;
+  colors[k]=THREE.MathUtils.lerp(c.r,1,bright);
+  colors[k+1]=THREE.MathUtils.lerp(c.g,1,bright);
+  colors[k+2]=THREE.MathUtils.lerp(c.b,1,bright);
 
-  sizes[i]=.5+Math.random()*1.7;
+  // Smaller sharper particles, with a few brighter accents
+  sizes[i]=Math.random()<.12 ? 1.8+Math.random()*1.5 : .65+Math.random()*1.15;
   phases[i]=Math.random()*Math.PI*2;
 }
 
@@ -691,7 +465,6 @@ treeGeo.setAttribute("aPhase",new THREE.BufferAttribute(phases,1));
 const treeUniforms={
   uTime:{value:0},
   uMode:{value:0},
-  uReveal:{value:0},
   uPixelRatio:{value:Math.min(devicePixelRatio,2)}
 };
 
@@ -701,10 +474,10 @@ const treeMaterial=new THREE.ShaderMaterial({
     attribute vec3 aNebula;
     attribute float aSize;
     attribute float aPhase;
+    attribute vec3 color;
 
     uniform float uTime;
     uniform float uMode;
-    uniform float uReveal;
     uniform float uPixelRatio;
 
     varying vec3 vColor;
@@ -713,20 +486,21 @@ const treeMaterial=new THREE.ShaderMaterial({
     void main(){
       vec3 p=mix(position,aNebula,uMode);
 
-      float drift=sin(uTime*.6+aPhase)*.025;
+      float drift=sin(uTime*.65+aPhase)*.018;
       p.x+=drift;
-      p.z+=cos(uTime*.45+aPhase)*.025;
+      p.z+=cos(uTime*.5+aPhase)*.018;
 
-      vec4 mvPosition=modelViewMatrix*vec4(p,1.);
+      vec4 mvPosition=modelViewMatrix*vec4(p,1.0);
       gl_Position=projectionMatrix*mvPosition;
 
-      gl_PointSize=aSize*uPixelRatio*(120.0/-mvPosition.z);
-      gl_PointSize=clamp(gl_PointSize,1.0,8.0);
+      float perspective=100.0/max(1.0,-mvPosition.z);
+      gl_PointSize=aSize*uPixelRatio*perspective;
+      gl_PointSize=clamp(gl_PointSize,1.0,9.0);
 
       vColor=color;
 
-      float reveal=smoothstep(-4.5,4.4,position.y);
-      vAlpha=mix(.35,1.,reveal);
+      float verticalFade=smoothstep(-4.8,4.4,position.y);
+      vAlpha=mix(.65,1.0,verticalFade);
     }
   `,
   fragmentShader:`
@@ -739,11 +513,15 @@ const treeMaterial=new THREE.ShaderMaterial({
 
       if(d>.5) discard;
 
-      float core=exp(-d*18.);
-      float halo=exp(-d*7.);
+      // Crisp luminous core + restrained soft halo
+      float core=exp(-d*38.0);
+      float mid=exp(-d*15.0);
+      float halo=exp(-d*6.0);
 
-      float alpha=(core*.95+halo*.22)*vAlpha;
-      gl_FragColor=vec4(vColor*(1.15+core),alpha);
+      float alpha=(core*.95+mid*.32+halo*.10)*vAlpha;
+      vec3 color=vColor*(1.15+core*.85);
+
+      gl_FragColor=vec4(color,alpha);
     }
   `,
   transparent:true,
@@ -753,130 +531,107 @@ const treeMaterial=new THREE.ShaderMaterial({
 });
 
 const tree=new THREE.Points(treeGeo,treeMaterial);
+tree.frustumCulled=false;
+
 const treeGroup=new THREE.Group();
 treeGroup.add(tree);
 scene.add(treeGroup);
 
-// ---------- Tree spiral light ----------
+/* ================= TREE INNER GLOW ================= */
+
+const treeGlow=new THREE.Sprite(new THREE.SpriteMaterial({
+  map:glowMap,color:0xc18aff,transparent:true,
+  opacity:.13,blending:THREE.AdditiveBlending,
+  depthWrite:false
+}));
+treeGlow.position.set(0,0,-.9);
+treeGlow.scale.set(6.5,10.5,1);
+treeGroup.add(treeGlow);
+
+/* ================= SPIRAL ACCENT ================= */
 
 const spiralPoints=[];
-
-for(let i=0;i<1200;i++){
-  const t=i/1199;
-  const y=t*8.6-4.3;
-  const radius=(1-t)*2.72;
-  const angle=t*Math.PI*12;
-
-  spiralPoints.push(
-    new THREE.Vector3(
-      Math.cos(angle)*radius,
-      y,
-      Math.sin(angle)*radius
-    )
-  );
+for(let i=0;i<1500;i++){
+  const t=i/1499;
+  const y=t*8.8-4.4;
+  const radius=(1-t)*2.8;
+  const angle=t*Math.PI*10;
+  spiralPoints.push(new THREE.Vector3(
+    Math.cos(angle)*radius,y,Math.sin(angle)*radius
+  ));
 }
 
 const spiralGeo=new THREE.BufferGeometry().setFromPoints(spiralPoints);
-
 const spiralMat=new THREE.LineBasicMaterial({
-  color:0xcaa8ff,
-  transparent:true,
-  opacity:.12,
+  color:0xe5baff,transparent:true,opacity:.055,
   blending:THREE.AdditiveBlending
 });
-
 const spiral=new THREE.Line(spiralGeo,spiralMat);
 treeGroup.add(spiral);
 
-// ---------- Top star ----------
+/* ================= TOP STAR ================= */
 
 const starGroup=new THREE.Group();
-starGroup.position.set(0,4.9,0);
+starGroup.position.set(0,5.15,0);
 scene.add(starGroup);
 
 const starShape=new THREE.Shape();
-const outerR=.48;
-const innerR=.2;
-
 for(let i=0;i<10;i++){
   const a=i*Math.PI/5-Math.PI/2;
-  const r=i%2===0?outerR:innerR;
-  const x=Math.cos(a)*r;
-  const y=Math.sin(a)*r;
-
+  const r=i%2===0?.48:.2;
+  const x=Math.cos(a)*r,y=Math.sin(a)*r;
   if(i===0)starShape.moveTo(x,y);
   else starShape.lineTo(x,y);
 }
-
 starShape.closePath();
 
-const starMesh=new THREE.Mesh(
+starGroup.add(new THREE.Mesh(
   new THREE.ShapeGeometry(starShape),
-  new THREE.MeshBasicMaterial({
-    color:0xffe8c4,
-    side:THREE.DoubleSide
-  })
-);
-starGroup.add(starMesh);
+  new THREE.MeshBasicMaterial({color:0xfff0d2,side:THREE.DoubleSide})
+));
 
-const starGlow=new THREE.Sprite(
-  new THREE.SpriteMaterial({
-    map:glowMap,
-    color:0xffd8ff,
-    transparent:true,
-    opacity:.9,
-    blending:THREE.AdditiveBlending,
-    depthWrite:false
-  })
-);
-
-starGlow.scale.set(3.4,3.4,1);
+const starGlow=new THREE.Sprite(new THREE.SpriteMaterial({
+  map:glowMap,color:0xffd8ff,transparent:true,opacity:1,
+  blending:THREE.AdditiveBlending,depthWrite:false
+}));
+starGlow.scale.set(3.5,3.5,1);
 starGroup.add(starGlow);
 
 const starLight=new THREE.PointLight(0xffd8ff,12,20);
 starLight.position.set(0,5,1);
 scene.add(starLight);
 
-// ---------- Base rings ----------
+/* ================= BASE RINGS ================= */
 
 const ringGroup=new THREE.Group();
-ringGroup.position.y=-4.45;
+ringGroup.position.y=-4.55;
 scene.add(ringGroup);
 
 for(let i=0;i<3;i++){
-  const ring=new THREE.Points(
-    new THREE.BufferGeometry(),
-    new THREE.PointsMaterial({
-      color:[0x9e86ff,0x79d5ff,0xe7b8ff][i],
-      size:.045,
-      transparent:true,
-      opacity:.65,
-      blending:THREE.AdditiveBlending,
-      depthWrite:false
-    })
-  );
-
   const arr=[];
-  const radius=2.1+i*.45;
+  const radius=2.25+i*.42;
 
-  for(let j=0;j<500;j++){
-    const a=j/500*Math.PI*2;
+  for(let j=0;j<600;j++){
+    const a=j/600*Math.PI*2;
     arr.push(
       Math.cos(a)*radius,
-      Math.sin(a)*radius*.28,
+      Math.sin(a)*radius*.27,
       Math.sin(a)*radius
     );
   }
 
-  ring.geometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(arr,3)
-  );
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(arr,3));
 
+  const ring=new THREE.Points(geo,new THREE.PointsMaterial({
+    color:[0xb69aff,0x83dfff,0xffb8ed][i],
+    size:.055,transparent:true,opacity:.7,
+    blending:THREE.AdditiveBlending,depthWrite:false
+  }));
   ringGroup.add(ring);
 }
 
-// ---------- Snow ----------
+/* ================= SNOW ================= */
 
 const snowCount=1800;
 const snowPos=new Float32Array(snowCount*3);
@@ -893,19 +648,13 @@ for(let i=0;i<snowCount;i++){
 const snowGeo=new THREE.BufferGeometry();
 snowGeo.setAttribute("position",new THREE.BufferAttribute(snowPos,3));
 
-const snowMat=new THREE.PointsMaterial({
-  color:0xdce7ff,
-  size:.055,
-  transparent:true,
-  opacity:.65,
-  depthWrite:false,
-  blending:THREE.AdditiveBlending
-});
-
-const snow=new THREE.Points(snowGeo,snowMat);
+const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({
+  color:0xe5eaff,size:.06,transparent:true,opacity:.68,
+  depthWrite:false,blending:THREE.AdditiveBlending
+}));
 scene.add(snow);
 
-// ---------- Fireflies ----------
+/* ================= FIREFLIES ================= */
 
 const fireflyCount=450;
 const fireflyPos=new Float32Array(fireflyCount*3);
@@ -922,32 +671,19 @@ for(let i=0;i<fireflyCount;i++){
 const fireflyGeo=new THREE.BufferGeometry();
 fireflyGeo.setAttribute("position",new THREE.BufferAttribute(fireflyPos,3));
 
-const fireflies=new THREE.Points(
-  fireflyGeo,
-  new THREE.PointsMaterial({
-    color:0xf3caff,
-    size:.075,
-    transparent:true,
-    opacity:.7,
-    blending:THREE.AdditiveBlending,
-    depthWrite:false
-  })
-);
+const fireflies=new THREE.Points(fireflyGeo,new THREE.PointsMaterial({
+  color:0xf3caff,size:.08,transparent:true,opacity:.72,
+  blending:THREE.AdditiveBlending,depthWrite:false
+}));
 scene.add(fireflies);
 
-// ---------- Mode switching ----------
+/* ================= MODE SWITCHING ================= */
 
 let targetMode=0;
+document.getElementById("treeBtn").onclick=()=>targetMode=0;
+document.getElementById("nebulaBtn").onclick=()=>targetMode=1;
 
-document.getElementById("treeBtn").onclick=()=>{
-  targetMode=0;
-};
-
-document.getElementById("nebulaBtn").onclick=()=>{
-  targetMode=1;
-};
-
-// ---------- Animation ----------
+/* ================= ANIMATION ================= */
 
 const clock=new THREE.Clock();
 let elapsed=0;
@@ -960,67 +696,50 @@ function animate(){
 
   treeUniforms.uTime.value=elapsed;
   treeUniforms.uMode.value=THREE.MathUtils.lerp(
-    treeUniforms.uMode.value,targetMode,delta*1.2
+    treeUniforms.uMode.value,targetMode,delta*1.15
   );
 
-  treeGroup.rotation.y+=delta*.045;
+  treeGroup.rotation.y+=delta*.035;
   spiral.rotation.y=treeGroup.rotation.y;
 
-  // Star breathing
   const pulse=1+Math.sin(elapsed*1.8)*.08;
-  starGlow.scale.set(3.4*pulse,3.4*pulse,1);
+  starGlow.scale.set(3.5*pulse,3.5*pulse,1);
   starLight.intensity=10+Math.sin(elapsed*2)*2;
 
-  // Galaxy slow cinematic rotation
-  galaxy.rotation.y+=delta*.0018;
-  galaxy.rotation.z+=delta*.00035;
-
+  galaxy.rotation.y+=delta*.0015;
+  galaxy.rotation.z+=delta*.0003;
   backgroundStars.rotation.y+=delta*.00012;
   nebulaGroup.rotation.z+=delta*.00008;
-  nebulaGlows.rotation.z+=delta*.0001;
 
-  // Planet slow spin
   planetA.rotation.y+=delta*.025;
   planetB.rotation.y-=delta*.035;
   moon.rotation.y+=delta*.04;
 
-  // Ring breathing
   ringGroup.rotation.y+=delta*.07;
-
   ringGroup.children.forEach((r,i)=>{
-    r.material.opacity=.45+Math.sin(elapsed*1.4+i)*.15;
+    r.material.opacity=.5+Math.sin(elapsed*1.4+i)*.15;
   });
 
-  // Snow fall
   const arr=snowGeo.attributes.position.array;
-
   for(let i=0;i<snowCount;i++){
     const k=i*3;
-
     arr[k+1]-=snowVel[i]*delta;
     arr[k]+=Math.sin(elapsed*.5+i)*delta*.08;
-
     if(arr[k+1]<-10){
       arr[k+1]=12;
       arr[k]=Math.random()*32-16;
     }
   }
-
   snowGeo.attributes.position.needsUpdate=true;
 
-  // Firefly drift
   const farr=fireflyGeo.attributes.position.array;
-
   for(let i=0;i<fireflyCount;i++){
     const k=i*3;
-
     farr[k+1]+=Math.sin(elapsed+fireflyPhase[i])*delta*.12;
     farr[k]+=Math.cos(elapsed*.7+fireflyPhase[i])*delta*.1;
   }
-
   fireflyGeo.attributes.position.needsUpdate=true;
 
-  // Christmas message
   if(elapsed>12){
     document.getElementById("message").style.opacity=
       Math.min(1,(elapsed-12)/3);
@@ -1029,21 +748,17 @@ function animate(){
   controls.update();
   renderer.render(scene,camera);
 }
-
 animate();
 
-// ---------- Resize ----------
+/* ================= RESIZE ================= */
 
 addEventListener("resize",()=>{
   camera.aspect=innerWidth/innerHeight;
   camera.updateProjectionMatrix();
-
   renderer.setSize(innerWidth,innerHeight);
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-
   treeUniforms.uPixelRatio.value=Math.min(devicePixelRatio,2);
 });
-
 </script>
 </body>
 </html>
